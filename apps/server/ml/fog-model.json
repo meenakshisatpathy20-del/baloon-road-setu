@@ -1,0 +1,67 @@
+{
+  "name": "fog-onset-3h",
+  "target": "visibility under 200 m within 3 h, from a moment not already in dense fog",
+  "data": "Iowa Environmental Mesonet ASOS archive: VIDP, VILK, VIAG, 15 Nov-15 Feb, 2019-20 to 2025-26",
+  "features": [
+    "spread",
+    "rh",
+    "wind",
+    "logvis",
+    "dspread3",
+    "dlogvis3",
+    "hsin",
+    "hcos"
+  ],
+  "mean": [
+    4.754385895678495,
+    76.50325507451869,
+    2.9320022291576247,
+    3.1629385210910326,
+    0.012277742339234768,
+    0.03235422532546424,
+    -0.05156242807920972,
+    -0.019155295554010278
+  ],
+  "std": [
+    4.6666637302161735,
+    19.17189454124943,
+    2.7920109956361667,
+    0.2584543713298869,
+    3.66946538513161,
+    0.2570219111855588,
+    0.6992403164993112,
+    0.7128039796864366
+  ],
+  "coef": [
+    -5.543580846099855,
+    -1.9003518435944384,
+    -0.43068655288945645,
+    -1.5138370856958119,
+    0.2124864348866715,
+    -0.6014376468160224,
+    -0.41572258325747224,
+    1.3739609133041777
+  ],
+  "intercept": -4.749142580490462,
+  "threshold": 0.49,
+  "evaluation": {
+    "test": "winters 2024-25 and 2025-26 (not used in training)",
+    "trainRows": 19121,
+    "testRows": 4895,
+    "testOnsets": 149,
+    "auc": 0.964,
+    "threshold": 0.49,
+    "model": {
+      "precision": 0.23,
+      "recall": 0.852
+    },
+    "oldRule": {
+      "precision": 0.1,
+      "recall": 0.973
+    },
+    "alertsPer100Hours": {
+      "model": 11.3,
+      "oldRule": 29.6
+    }
+  }
+}

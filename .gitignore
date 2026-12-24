@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.aws-sam/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+apps/server/data/
+__pycache__/

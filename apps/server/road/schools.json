@@ -1,0 +1,28 @@
+{
+ "rural-sugar-belt": [
+  {
+   "name": "Kisan Inter College",
+   "km": 0,
+   "offM": 807,
+   "osm": "node/14366252201"
+  },
+  {
+   "name": "Jain Boys Inter College",
+   "km": 39.6,
+   "offM": 536,
+   "osm": "way/325191842"
+  },
+  {
+   "name": "Holy Angels Convent School",
+   "km": 39.6,
+   "offM": 578,
+   "osm": "way/325187315"
+  },
+  {
+   "name": "Mahamana Malviya Inter College",
+   "km": 39.6,
+   "offM": 732,
+   "osm": "way/325065856"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@roadsetu/brain",
+  "version": "0.1.0",
+  "description": "RoadSetu signal brain: fixed, auditable rules that set every block's signal. No AI decides a signal.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": { "typescript": "^5.6.3", "vitest": "^2.1.8" }
+}

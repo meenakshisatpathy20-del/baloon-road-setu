@@ -1,0 +1,19 @@
+{
+  "name": "roadsetu",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Railway-style block signals for India's foggy highways.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @roadsetu/brain && npm run build -w @roadsetu/web",
+    "test": "npm run build -w @roadsetu/brain && npm run test --workspaces --if-present",
+    "local": "npm run build -w @roadsetu/brain && npm run build -w @roadsetu/web && npm run start -w @roadsetu/server",
+    "dev:web": "npm run dev -w @roadsetu/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

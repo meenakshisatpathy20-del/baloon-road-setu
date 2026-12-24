@@ -1,0 +1,95 @@
+{
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "+8%",
+  "cabVoice": "hi-IN-MadhurNeural",
+  "buffer": 0.4,
+  "acts": [
+    [
+      "9 PM on an unlit rural road",
+      "A live safe speed for every km and every vehicle, spoken in the cab."
+    ],
+    [
+      "Seeing beyond the headlights",
+      "It finds an unlit tractor from the braking around it, and refuses to guess in glare."
+    ],
+    [
+      "A control room with no cameras",
+      "Basic-phone SMS and guarded AI agents: an agent can only lower a speed."
+    ],
+    [
+      "A person decides, roads get fixed",
+      "Every public alert approved under SOP; every hotspot gets a low-cost IRC fix."
+    ],
+    [
+      "Measured, and ready for a pilot",
+      "32 of 34 cases right, 0 unsafe speeds, about ₹120 per km a month, AI included."
+    ]
+  ],
+  "scenes": [
+    {
+      "act": 1,
+      "text": "Most of India's road deaths happen on rural roads, where a legal speed can kill a kilometre later. RoadSetu puts railway-style block signals inside the cab."
+    },
+    {
+      "act": 1,
+      "text": "Tonight, a truck driver on the Shamli to Muzaffarnagar road. OpenStreetMap maps no street lights here, so his speed is capped to what his low beams can stop within."
+    },
+    {
+      "act": 2,
+      "text": "Ahead, an unlit tractor has no phone. The cars ahead brake to its speed, so RoadSetu finds it, and warns him in Hindi.",
+      "cab": "tractor"
+    },
+    {
+      "act": 2,
+      "text": "Then traffic stops. Drivers confirm it by voice, and everyone behind is told to slow to twenty."
+    },
+    {
+      "act": 2,
+      "text": "A passenger can measure fog with the phone camera. At night, in headlight glare, it refuses to guess."
+    },
+    {
+      "act": 3,
+      "text": "In Setu Control, the officer sees every kilometre live, and how much to trust each signal, with no roadside camera.",
+      "zoom": 1.9
+    },
+    {
+      "act": 3,
+      "text": "No smartphone? Text SAFE, and the live road comes back by SMS.",
+      "zoom": 1.9
+    },
+    {
+      "act": 3,
+      "text": "Live airport weather gives the chance of dense fog in the next three hours.",
+      "zoom": 1.9
+    },
+    {
+      "act": 3,
+      "text": "Four AI agents on Microsoft Azure read the road. A code guard checks every number, so an agent can only lower a speed, never raise it.",
+      "zoom": 1.9
+    },
+    {
+      "act": 4,
+      "text": "No public alert goes out until an officer ticks the S. O. P. checklist and approves it.",
+      "zoom": 1.9
+    },
+    {
+      "act": 4,
+      "text": "Speeding hotspots get a low-cost road fix from IRC standards, and the exact hours to send a speed gun.",
+      "zoom": 1.9
+    },
+    {
+      "act": 5,
+      "text": "On thirty-four test cases, the agents got thirty-two right, against nineteen for rules alone, with zero unsafe speeds.",
+      "zoom": 1.9
+    },
+    {
+      "act": 5,
+      "text": "About a hundred and twenty rupees per kilometre a month, AI included. RoadSetu: where your sight ends, Setu sees for you."
+    }
+  ],
+  "cabRate": "+12%",
+  "end": [
+    "Where your sight ends, Setu sees for you.",
+    "Try it live: roadsetu-baloon.indiasouthcentral.cloudapp.azure.com"
+  ]
+}

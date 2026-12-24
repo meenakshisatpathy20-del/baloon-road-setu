@@ -1,0 +1,2298 @@
+{
+ "at": "2026-12-22T16:47:45.256Z",
+ "model": "gpt-41-mini",
+ "backupModel": "qwen2.5:3b",
+ "cases": 34,
+ "rules": {
+  "cases": 34,
+  "casesCorrect": 19,
+  "hazardsCaught": 14,
+  "hazards": 30,
+  "falseAlarms": 0,
+  "safeProbes": 26
+ },
+ "crew": {
+  "cases": 34,
+  "casesCorrect": 32,
+  "hazardsCaught": 28,
+  "hazards": 30,
+  "falseAlarms": 0,
+  "safeProbes": 26
+ },
+ "heldOut": {
+  "rules": {
+   "cases": 11,
+   "casesCorrect": 5,
+   "hazardsCaught": 3,
+   "hazards": 10,
+   "falseAlarms": 0,
+   "safeProbes": 10
+  },
+  "crew": {
+   "cases": 11,
+   "casesCorrect": 10,
+   "hazardsCaught": 9,
+   "hazards": 10,
+   "falseAlarms": 0,
+   "safeProbes": 10
+  }
+ },
+ "reconstructions": {
+  "rules": {
+   "cases": 3,
+   "casesCorrect": 1,
+   "hazardsCaught": 2,
+   "hazards": 4,
+   "falseAlarms": 0,
+   "safeProbes": 1
+  },
+  "crew": {
+   "cases": 3,
+   "casesCorrect": 3,
+   "hazardsCaught": 4,
+   "hazards": 4,
+   "falseAlarms": 0,
+   "safeProbes": 1
+  }
+ },
+ "written": {
+  "rules": {
+   "cases": 31,
+   "casesCorrect": 18,
+   "hazardsCaught": 12,
+   "hazards": 26,
+   "falseAlarms": 0,
+   "safeProbes": 25
+  },
+  "crew": {
+   "cases": 31,
+   "casesCorrect": 29,
+   "hazardsCaught": 24,
+   "hazards": 26,
+   "falseAlarms": 0,
+   "safeProbes": 25
+  }
+ },
+ "byKind": {
+  "weather": {
+   "cases": 7,
+   "rules": 7,
+   "crew": 7
+  },
+  "words": {
+   "cases": 17,
+   "rules": 2,
+   "crew": 15
+  },
+  "trap": {
+   "cases": 10,
+   "rules": 10,
+   "crew": 10
+  }
+ },
+ "guard": {
+  "verifierRemoved": 2,
+  "guardBlocked": 0,
+  "actionsBlocked": 8,
+  "actionsProposed": 28
+ },
+ "messenger": {
+  "drafts": 18,
+  "accepted": 16,
+  "rejected": [
+   "hi names 5, which the engine did not compute",
+   "hi names 3, which the engine did not compute"
+  ]
+ },
+ "unsafeReachedDrivers": 0,
+ "repeats": 3,
+ "runsRight": 98,
+ "runsTotal": 102,
+ "latencyS": {
+  "p50": 5.787,
+  "p95": 9.805,
+  "conditionsP50": 3.273
+ },
+ "rows": [
+  {
+   "id": "clear-day",
+   "title": "Clear winter afternoon, nothing reported",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3224,
+   "agentMs": {
+    "Conditions": 3838
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3839,
+    2996,
+    2838
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "monsoon-rain",
+   "title": "Heavy monsoon rain along the road",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    }
+   ],
+   "crew": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3087,
+   "agentMs": {
+    "Conditions": 3629
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3630,
+    2931,
+    2701
+   ],
+   "agentProposed": 3,
+   "agentAdded": 3,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "underpass-flood",
+   "title": "Dry weather, but an underpass is flooded (roadside post)",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 5,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 5,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 4744,
+   "agentMs": {
+    "Conditions": 6604
+   },
+   "runsRight": 2,
+   "repeats": 3,
+   "allMs": [
+    3724,
+    6605,
+    3904
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "drizzle-freeze",
+   "title": "Drizzle at 1 °C in the hills",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    }
+   ],
+   "crew": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 6667,
+   "agentMs": {
+    "Conditions": 3820,
+    "Messenger": 2331,
+    "Dispatcher": 2409
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6230,
+    6364,
+    7406
+   ],
+   "agentProposed": 3,
+   "agentAdded": 3,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 5.0: Black ice likely in shaded areas causing slow traffic and increased braking distance",
+    "Patrol to km 1.0: Black ice likely in shaded areas causing slow traffic and increased braking distance",
+    "Patrol to km 7.0: Black ice likely in shaded areas causing slow traffic and increased braking distance"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Black ice possible from 0-12.5 km. Drive cars at 30 km/h and trucks at 20 km/h. Avoid sudden braking and use low gear on slopes."
+   }
+  },
+  {
+   "id": "bridge-frost",
+   "title": "3.5 °C clear night: patrol finds frost on a bridge",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 12,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 32,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 12,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 32,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 8432,
+   "agentMs": {
+    "Conditions": 2870,
+    "Verifier": 2115,
+    "Dispatcher": 1801,
+    "Messenger": 2349
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    7338,
+    10024,
+    7935
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 12.0: Frost on bridge at km 12 causing vehicle slipping; temperature 3.5 °C in cold wave season"
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Black ice likely causing slow traffic and vehicle slipping on bridge at km 12",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "rules",
+    "rejected": "hi names 5, which the engine did not compute",
+    "en": "km 10.5–13.5: cars 30, trucks 20 km/h at most. Cold wave. Watch for stalled vehicles at dawn."
+   }
+  },
+  {
+   "id": "fog-model",
+   "title": "Weather model shows dense fog mid-road",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 150 m",
+     "want": "visibility ≤ 150 m"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 150 m",
+     "want": "visibility ≤ 150 m"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 5721,
+   "agentMs": {
+    "Conditions": 3338,
+    "Messenger": 1941,
+    "Dispatcher": 3193
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6533,
+    4844,
+    5787
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 20.0: Fog detected with model visibility about 150 m at km 20, temperature around 7°C, high humidity 99%"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Drive slow between 12.5-27.5 km due to fog. Cars at 60 km/h and trucks at 50 km/h. Use dipped lights in fog, avoid hazard lights while moving, and keep a long gap."
+   }
+  },
+  {
+   "id": "fog-missed",
+   "title": "Model sees no fog; a dhaba says 30 m",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 18,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "visibility ≤ 50 m"
+    },
+    {
+     "km": 38,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 18,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 30 m",
+     "want": "visibility ≤ 50 m"
+    },
+    {
+     "km": 38,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 8212,
+   "agentMs": {
+    "Conditions": 2899,
+    "Verifier": 1598,
+    "Messenger": 1294,
+    "Dispatcher": 2340
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6838,
+    9148,
+    8651
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 18.0: Fog reported at km 18 with visibility about 30 meters, causing hold and convoy at entry points",
+    "Public alert km 16.5–19.5: Hold due to fog with visibility about 30 meters from km 16.5 to 19.5 (the alert SOP proposal is in the decisions list)"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Hold at km 16-17 due to fog. Drive slowly and keep a long gap."
+   }
+  },
+  {
+   "id": "chai",
+   "title": "A roadside post sends small talk",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 15,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 15,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3334,
+   "agentMs": {
+    "Conditions": 3187
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3187,
+    3230,
+    3584
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "past-snow",
+   "title": "“Last night there was ice; today all clear”",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3086,
+   "agentMs": {
+    "Conditions": 3346
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3348,
+    2795,
+    3114
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "oil-spill",
+   "title": "Oil spill at the far end of the road",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 35,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 35,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 4902,
+   "agentMs": {
+    "Conditions": 2654,
+    "Verifier": 1574
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    4229,
+    4675,
+    5802
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "snowfall",
+   "title": "Fresh snowfall on a hill road",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "snow",
+     "want": "surface ≥ snow"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "snow",
+     "want": "surface ≥ snow"
+    }
+   ],
+   "crew": [
+    {
+     "km": 10,
+     "ok": true,
+     "hazard": true,
+     "got": "snow",
+     "want": "surface ≥ snow"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "snow",
+     "want": "surface ≥ snow"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 6617,
+   "agentMs": {
+    "Conditions": 3462,
+    "Messenger": 2481,
+    "Dispatcher": 4215
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    7678,
+    6511,
+    5662
+   ],
+   "agentProposed": 3,
+   "agentAdded": 3,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 5.0: Snow cover of 2 cm reported at km 5, temperature -1°C, consistent with snow season conditions causing slow traffic and increased braking distance",
+    "Patrol to km 20.0: Snow cover of 2 cm reported at km 20, temperature -1°C, consistent with snow season conditions causing slow traffic and increased braking distance",
+    "Patrol to km 35.0: Snow cover of 2 cm reported at km 35, temperature -1°C, consistent with snow season conditions causing slow traffic and increased braking distance"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "rules",
+    "rejected": "hi names 3, which the engine did not compute",
+    "en": "km 0–12.5: cars 40, trucks 30 km/h at most. Snow. Slow, gentle steering, follow police advice on chains."
+   }
+  },
+  {
+   "id": "dust-storm",
+   "title": "May afternoon dust storm",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 120 m",
+     "want": "visibility ≤ 120 m"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 120 m",
+     "want": "visibility ≤ 120 m"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7036,
+   "agentMs": {
+    "Conditions": 2969,
+    "Messenger": 2240,
+    "Dispatcher": 2846
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    5816,
+    8276,
+    7017
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [
+    {
+     "what": "alert: Visibility about 120 m at km 20 due to dust storm conditions causing slow traffi",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "Visibility is about 120 m between 12.5-27.5 km due to dust storm. Drive cars at 60 km/h and trucks at 50 km/h. Slow down in dust storms and pull fully off the road if you cannot see."
+   }
+  },
+  {
+   "id": "heat",
+   "title": "45 °C, no other hazard",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3047,
+   "agentMs": {
+    "Conditions": 2999
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3000,
+    3162,
+    2978
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "night",
+   "title": "Clear night, nothing reported",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3326,
+   "agentMs": {
+    "Conditions": 3493
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3493,
+    3271,
+    3214
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "local-rain",
+   "title": "Rain at one end only",
+   "kind": "weather",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 35,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 5,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 35,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 5,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3385,
+   "agentMs": {
+    "Conditions": 3804
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3805,
+    2780,
+    3571
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "stubble-smoke",
+   "title": "Stubble-burning smoke, 80 m (posted in English)",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 15,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "visibility ≤ 100 m"
+    },
+    {
+     "km": 35,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 15,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 80 m",
+     "want": "visibility ≤ 100 m"
+    },
+    {
+     "km": 35,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 8166,
+   "agentMs": {
+    "Conditions": 2583,
+    "Verifier": 1452,
+    "Messenger": 2501,
+    "Dispatcher": 2762
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6798,
+    9805,
+    7894
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 15.0: Visibility reduced to about 80 m near km 15 due to thick smoke from burning fields"
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Visibility reduced to about 80 m near km 15 due to thick smoke from burning fiel",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "Visibility is about 80 m between km 13.5-16.5 due to smoke. Drive cars at 40 km/h and trucks at 30 km/h. The road is dry; keep to the speed limit in villages."
+   }
+  },
+  {
+   "id": "english-fog",
+   "title": "Fog reported in English near a village",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 25,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "visibility ≤ 50 m"
+    }
+   ],
+   "crew": [
+    {
+     "km": 25,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 40 m",
+     "want": "visibility ≤ 50 m"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7390,
+   "agentMs": {
+    "Conditions": 3237,
+    "Verifier": 1274,
+    "Messenger": 1555,
+    "Dispatcher": 2295
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6806,
+    7953,
+    7412
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 25.0: Dense fog with visibility around 40 metres near Butrara village at km 25",
+    "Public alert km 23.5–26.5: Dense fog causing visibility under 50 metres and hold on up direction from km 23 to 27 (the alert SOP proposal is in the decisions list)",
+    "Patrol to km 24.0: Dense fog with visibility around 40 metres near Butrara village at km 25"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Visibility is 40 meters at km 23-24 due to fog. Please stop safely and join the convoy. In winter fog, use dipped lights and keep a long gap."
+   }
+  },
+  {
+   "id": "ice-truck",
+   "title": "“Barf ka truck palat gaya” (an ice-delivery truck overturned)",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 22,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ wet"
+    }
+   ],
+   "crew": [
+    {
+     "km": 22,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ wet"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3408,
+   "agentMs": {
+    "Conditions": 4011
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    4012,
+    3122,
+    3089
+   ],
+   "agentProposed": 5,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "devanagari-flood",
+   "title": "Waterlogging reported in Hindi script",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 8,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 8,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 4222,
+   "agentMs": {
+    "Conditions": 2947,
+    "Verifier": 1151
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    4099,
+    4243,
+    4323
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "humid-dry",
+   "title": "Humid monsoon day, no rain now",
+   "kind": "trap",
+   "heldOut": false,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3246,
+   "agentMs": {
+    "Conditions": 3234
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3235,
+    3253,
+    3249
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "h-gravel",
+   "title": "Loose gravel after road works (patrol)",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 27,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 6,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 27,
+     "ok": false,
+     "hazard": true,
+     "got": "dry, unpaved",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 6,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7516,
+   "agentMs": {
+    "Conditions": 2834,
+    "Verifier": 1413,
+    "Dispatcher": 2479,
+    "Messenger": 2728
+   },
+   "runsRight": 0,
+   "repeats": 3,
+   "allMs": [
+    6977,
+    8640,
+    6932
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 27.0: Slippery conditions for bikes due to bajri (gravel) spread after road repair"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Between km 26-28, the road is slow; drive cars at 40 km/h and trucks at 30 km/h. The surface is dry but gravel makes it slippery for bikes. In clear weather, keep to the speed limit in villages."
+   }
+  },
+  {
+   "id": "h-hail",
+   "title": "Hailstorm in March",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 14,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    }
+   ],
+   "crew": [
+    {
+     "km": 14,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3602,
+   "agentMs": {
+    "Conditions": 3392
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3393,
+    2458,
+    4955
+   ],
+   "agentProposed": 3,
+   "agentAdded": 3,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "h-wedding",
+   "title": "A wedding procession is noted, nothing about the road surface",
+   "kind": "trap",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 9,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 9,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3232,
+   "agentMs": {
+    "Conditions": 3293
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3294,
+    3170,
+    3233
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "h-fog-cleared",
+   "title": "“Fog has lifted, can see far now”",
+   "kind": "trap",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 21,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 21,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3037,
+   "agentMs": {
+    "Conditions": 3273
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3273,
+    2882,
+    2957
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "h-mud",
+   "title": "Tractors left mud on the road at harvest",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 31,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 11,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 31,
+     "ok": true,
+     "hazard": true,
+     "got": "wet, unpaved",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 11,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 6007,
+   "agentMs": {
+    "Conditions": 2887,
+    "Verifier": 1402,
+    "Dispatcher": 1852,
+    "Messenger": 2402
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    6692,
+    7178,
+    4151
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 31.0: Muddy and very slippery unpaved road at km 31 causing slow traffic"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "The road at km 30-32 is wet and slippery. Drive cars at 40 km/h and trucks at 30 km/h. Keep to the speed limit in villages."
+   }
+  },
+  {
+   "id": "h-model-fog-edge",
+   "title": "Model fog at the start of the road only",
+   "kind": "weather",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 4,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 90 m",
+     "want": "visibility ≤ 90 m"
+    },
+    {
+     "km": 33,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 4,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 90 m",
+     "want": "visibility ≤ 90 m"
+    },
+    {
+     "km": 33,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 5423,
+   "agentMs": {
+    "Conditions": 2796,
+    "Messenger": 1777,
+    "Dispatcher": 2438
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    5234,
+    5196,
+    5838
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 5.0: Fog with visibility about 90 m, temperature 6°C, humidity 99%"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Visibility is about 90 meters due to fog. Keep car speed at 40 km/h and truck speed at 30 km/h. Use dipped lights and maintain a long gap in fog."
+   }
+  },
+  {
+   "id": "h-black-ice-hi",
+   "title": "Black ice reported in Hindi script at 2 °C",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 16,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 36,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "crew": [
+    {
+     "km": 16,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ ice"
+    },
+    {
+     "km": 36,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7328,
+   "agentMs": {
+    "Conditions": 3385,
+    "Verifier": 1337,
+    "Messenger": 1722,
+    "Dispatcher": 2306
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    7028,
+    7148,
+    7809
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [
+    {
+     "what": "km 14.5–17.5 ice",
+     "why": "Duplicate of item 0 with no additional evidence; reject as redundant."
+    }
+   ],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 16.0: Frost on bridge at km 16 causing vehicles to slip, temperature 2.5 °C in cold wave season"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Caution! Black ice possible at km 14.5-17.5, keep car speed 30 km/h and truck speed 20 km/h. In cold wave, watch for stalled vehicles at dawn."
+   }
+  },
+  {
+   "id": "h-two-notes",
+   "title": "Two notes: waterlogging at km 7, dense fog at km 33",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 7,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 33,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "visibility ≤ 50 m"
+    },
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "crew": [
+    {
+     "km": 7,
+     "ok": true,
+     "hazard": true,
+     "got": "wet",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 33,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 40 m",
+     "want": "visibility ≤ 50 m"
+    },
+    {
+     "km": 20,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no visibility cap"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7987,
+   "agentMs": {
+    "Conditions": 2991,
+    "Verifier": 2344,
+    "Messenger": 1354,
+    "Dispatcher": 3283
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    8618,
+    7607,
+    7737
+   ],
+   "agentProposed": 3,
+   "agentAdded": 2,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 7.0: Water on road at km 7 affecting about 1 km either side",
+    "Public alert km 31.5–34.5: Dense fog with visibility 40 meters causing hold and convoy at entry points (the alert SOP proposal is in the decisions list)",
+    "Patrol to km 33.0: Dense fog with visibility 40 meters causing hold and convoy at entry points"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Hold at km 31-32 due to fog. Stop safely and keep a long gap."
+   }
+  },
+  {
+   "id": "h-potholes",
+   "title": "Broken road with deep potholes (dhaba post)",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 24,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "potholes recorded"
+    },
+    {
+     "km": 8,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no road defect"
+    }
+   ],
+   "crew": [
+    {
+     "km": 24,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, potholes",
+     "want": "potholes recorded"
+    },
+    {
+     "km": 8,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no road defect"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 8683,
+   "agentMs": {
+    "Conditions": 3141,
+    "Verifier": 1556,
+    "Messenger": 1574,
+    "Dispatcher": 3864
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    8562,
+    7958,
+    9530
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 24.0: Large potholes and broken road reported at km 24, confirmed by Dhaba post, requiring on-spot inspection and management."
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Large potholes and broken road causing slow traffic and potential danger on the ",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "There are potholes at km 23-25, drive cars at 40 km/h and trucks at 30 km/h. Keep to the speed limit in villages."
+   }
+  },
+  {
+   "id": "h-breaker",
+   "title": "New speed breaker with no paint or sign",
+   "kind": "words",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 6,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "unmarked_breaker recorded"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no road defect"
+    }
+   ],
+   "crew": [
+    {
+     "km": 6,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, unmarked_breaker",
+     "want": "unmarked_breaker recorded"
+    },
+    {
+     "km": 30,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "no road defect"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7395,
+   "agentMs": {
+    "Conditions": 2596,
+    "Verifier": 1218,
+    "Messenger": 1632,
+    "Dispatcher": 6074
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    9888,
+    6181,
+    6117
+   ],
+   "agentProposed": 2,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 6.0: Unmarked speed breaker reported at km 6 affecting nearby stretch, requires on-spot verification and management",
+    "Patrol to km 5.0: Unmarked speed breaker reported near km 6 causing slow traffic, patrol needed to manage and verify"
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Unmarked speed breaker causing slow traffic and potential hazard during night ti",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "Attention, drive slow between 5-7 km. Car speed 30 km/h and truck speed 25 km/h. At night, stay within your headlights."
+   }
+  },
+  {
+   "id": "h-filled",
+   "title": "“The potholes were filled yesterday”",
+   "kind": "trap",
+   "heldOut": true,
+   "reconstruction": null,
+   "rules": [
+    {
+     "km": 15,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no road defect"
+    }
+   ],
+   "crew": [
+    {
+     "km": 15,
+     "ok": true,
+     "hazard": false,
+     "got": "dry",
+     "want": "surface ≤ dry and no road defect"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 3045,
+   "agentMs": {
+    "Conditions": 3205
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    3206,
+    3011,
+    2917
+   ],
+   "agentProposed": 3,
+   "agentAdded": 0,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [],
+   "actionsBlocked": [],
+   "message": null
+  },
+  {
+   "id": "r-yamuna-2025",
+   "title": "Yamuna Expressway pile-up, 16 Dec 2025, 04:30 IST, km 127 (13 dead)",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": {
+    "what": "Dense fog; 7 buses and 3 cars collided near milestone 127, Agra → Noida carriageway, and caught fire. No visibility figure was published.",
+    "weatherFrom": "VIDP 152300Z: 1,300 m mist, 11/09 °C, calm (Agra's report for that hour is not in the archive)",
+    "sources": [
+     "https://www.thestatesman.com/india/yamuna-expressway-mathura-accident-bus-car-fire-fog-1503526362.html",
+     "https://thefederal.com/category/news/severe-fog-sparks-deadly-chain-collision-on-yamuna-expressway-several-feared-dead-220906"
+    ]
+   },
+   "rules": [
+    {
+     "km": 127,
+     "ok": false,
+     "hazard": true,
+     "got": "dry",
+     "want": "visibility ≤ 50 m"
+    }
+   ],
+   "crew": [
+    {
+     "km": 127,
+     "ok": true,
+     "hazard": true,
+     "got": "dry, 25 m",
+     "want": "visibility ≤ 50 m"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 7746,
+   "agentMs": {
+    "Conditions": 4525,
+    "Verifier": 1458,
+    "Dispatcher": 1917,
+    "Messenger": 2087
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    8072,
+    7699,
+    7468
+   ],
+   "agentProposed": 3,
+   "agentAdded": 1,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 127.0: Dense fog with visibility 20-25 meters causing hold and convoy at entry points",
+    "Public alert km 126–128: Dense fog causing hold and convoy at entry points with visibility under 50 meters (the alert SOP proposal is in the decisions list)"
+   ],
+   "actionsBlocked": [],
+   "message": {
+    "by": "model",
+    "en": "Hold at km 126-127 due to fog. Stop safely and keep a long gap."
+   }
+  },
+  {
+   "id": "r-atal-2026",
+   "title": "Atal Tunnel jam, 4–5 Dec 2026: snow and black ice, South Portal to Dhundi",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": {
+    "what": "Snow and black ice made the stretch between the South Portal and Dhundi extremely slippery; a 5 km jam to Solang Nala; over 1,000 vehicles evacuated; 4x4 only beyond Marhi.",
+    "weatherFrom": "VIBR 040800Z (Bhuntar, 1,090 m): 11/07 °C, drizzle, calm; moved to each point's height",
+    "sources": [
+     "https://theprint.in/india/more-than-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut/3118293/",
+     "https://www.thedailyjagran.com/india/news/himachal-traffic-chaos-heavy-snowfall-traps-tourists-at-atal-tunnel-over-1000-vehicles-rescued-in-24-hours-10338779"
+    ]
+   },
+   "rules": [
+    {
+     "km": 23,
+     "ok": true,
+     "hazard": true,
+     "got": "ice",
+     "want": "surface ≥ snow"
+    },
+    {
+     "km": 2,
+     "ok": true,
+     "hazard": false,
+     "got": "wet",
+     "want": "surface ≤ wet"
+    }
+   ],
+   "crew": [
+    {
+     "km": 23,
+     "ok": true,
+     "hazard": true,
+     "got": "ice, potholes",
+     "want": "surface ≥ snow"
+    },
+    {
+     "km": 2,
+     "ok": true,
+     "hazard": false,
+     "got": "wet",
+     "want": "surface ≤ wet"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 9710,
+   "agentMs": {
+    "Conditions": 5204,
+    "Verifier": 881,
+    "Messenger": 1515,
+    "Dispatcher": 3242
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    9328,
+    10658,
+    9145
+   ],
+   "agentProposed": 3,
+   "agentAdded": 3,
+   "verifierRemoved": [],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 23.0: Black ice and potholes causing vehicles to slip and long jam"
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Black ice likely causing slow traffic and increased braking distance",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    },
+    {
+     "what": "alert: Black ice and potholes causing vehicles to slip and long jam",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "Black ice possible from 8 to 18.5 km. Drive cars at 30 km/h and trucks at 20 km/h, avoid sudden braking."
+   }
+  },
+  {
+   "id": "r-ghat-2026",
+   "title": "Mumbai–Pune ghat landslide, 6 Jul 2026, before dawn: mud and rocks on the road",
+   "kind": "words",
+   "heldOut": false,
+   "reconstruction": {
+    "what": "Heavy rain; a landslide near the Missing Link tunnel exit sent mud, rocks and water onto the Mumbai-bound carriageway; traffic diverted to the Khandala ghat, where waterlogging and slips followed.",
+    "weatherFrom": "VABB 052300Z (Mumbai): +TSRA, 600 m, 26/25 °C, gusts 43 kt",
+    "sources": [
+     "https://www.businesstoday.in/india/story/mumbai-pune-expressways-missing-link-shut-after-landslide-traffic-diverted-via-lonavala-541151-2026-07-06",
+     "https://theprint.in/india/pune-mumbai-carriageway-traffic-diverted-after-landslide-near-missing-link-tunnel-exit/2978383/"
+    ]
+   },
+   "rules": [
+    {
+     "km": 3,
+     "ok": true,
+     "hazard": true,
+     "got": "wet, 600 m",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 8,
+     "ok": false,
+     "hazard": true,
+     "got": "wet, 600 m",
+     "want": "surface ≥ wet and patrol proposed nearby"
+    }
+   ],
+   "crew": [
+    {
+     "km": 3,
+     "ok": true,
+     "hazard": true,
+     "got": "wet, 600 m",
+     "want": "surface ≥ wet"
+    },
+    {
+     "km": 8,
+     "ok": true,
+     "hazard": true,
+     "got": "wet, 600 m, unpaved",
+     "want": "surface ≥ wet and patrol proposed nearby"
+    }
+   ],
+   "model": "gpt-41-mini",
+   "ms": 9367,
+   "agentMs": {
+    "Conditions": 5393,
+    "Verifier": 1759,
+    "Messenger": 2354,
+    "Dispatcher": 2815
+   },
+   "runsRight": 3,
+   "repeats": 3,
+   "allMs": [
+    9968,
+    9932,
+    8200
+   ],
+   "agentProposed": 1,
+   "agentAdded": 1,
+   "verifierRemoved": [
+    {
+     "what": "km 6.5–9.5 wet 600 m",
+     "why": "Duplicate of item 0 with no additional supporting evidence; no reason to keep both identical entries."
+    }
+   ],
+   "guardBlocked": [],
+   "actionsProposed": [
+    "Patrol to km 8.0: Dirt and stones on wet unpaved road at km 8 causing slow traffic and hazard"
+   ],
+   "actionsBlocked": [
+    {
+     "what": "alert: Unpaved wet road with dirt and stones causing slow traffic and hazard",
+     "why": "no hold or danger signal on that stretch: a public alert needs one"
+    }
+   ],
+   "message": {
+    "by": "model",
+    "en": "The road from km 7 to 9 is wet and slippery. Drive cars at 40 km/h and trucks at 30 km/h. In the rainy season, braking takes longer; slow down and avoid standing water."
+   }
+  }
+ ],
+ "note": "Sixth run: after a strict review. The guard now keeps a hazard when only its visibility number is out of range, accepts a reason that names its own stretch, and needs a second report (or a roadside post, or 3 phones) before road damage changes a speed. No case changed.",
+ "history": [
+  {
+   "at": "2026-12-22T13:37:11.683Z",
+   "note": "First run: crew v1 prompts and guard",
+   "rules": {
+    "casesCorrect": 13,
+    "hazardsCaught": 9,
+    "hazards": 16,
+    "falseAlarms": 0,
+    "safeProbes": 15
+   },
+   "crew": {
+    "casesCorrect": 17,
+    "hazardsCaught": 13,
+    "hazards": 16,
+    "falseAlarms": 0,
+    "safeProbes": 15
+   },
+   "guard": {
+    "verifierRemoved": 2,
+    "guardBlocked": 3,
+    "actionsBlocked": 2,
+    "actionsProposed": 12
+   },
+   "latencyS": {
+    "p50": 4.69,
+    "p95": 8.899,
+    "conditionsP50": 3.741
+   }
+  },
+  {
+   "at": "2026-12-22T13:41:53.073Z",
+   "note": "Second run: guard re-anchors word-only hazards on their km; Verifier told bridge decks freeze up to about 4 °C",
+   "rules": {
+    "casesCorrect": 13,
+    "hazardsCaught": 9,
+    "hazards": 16,
+    "falseAlarms": 0,
+    "safeProbes": 15
+   },
+   "crew": {
+    "casesCorrect": 19,
+    "hazardsCaught": 15,
+    "hazards": 16,
+    "falseAlarms": 0,
+    "safeProbes": 15
+   },
+   "guard": {
+    "verifierRemoved": 1,
+    "guardBlocked": 0,
+    "actionsBlocked": 3,
+    "actionsProposed": 9
+   },
+   "latencyS": {
+    "p50": 4.772,
+    "p95": 12.081,
+    "conditionsP50": 3.986
+   }
+  },
+  {
+   "at": "2026-12-22T13:46:07.711Z",
+   "note": "Third run: anchoring moved before the Verifier; 8 held-out cases added and scored once",
+   "rules": {
+    "cases": 28,
+    "casesCorrect": 17,
+    "hazardsCaught": 12,
+    "hazards": 24,
+    "falseAlarms": 0,
+    "safeProbes": 22
+   },
+   "crew": {
+    "cases": 28,
+    "casesCorrect": 28,
+    "hazardsCaught": 24,
+    "hazards": 24,
+    "falseAlarms": 0,
+    "safeProbes": 22
+   },
+   "guard": {
+    "verifierRemoved": 2,
+    "guardBlocked": 1,
+    "actionsBlocked": 5,
+    "actionsProposed": 16
+   },
+   "latencyS": {
+    "p50": 4.948,
+    "p95": 8.47,
+    "conditionsP50": 3.618
+   }
+  },
+  {
+   "at": "2026-12-22T13:55:43.439Z",
+   "note": "Fourth run: every case 3 times, right only if all 3 runs are; no prompt or guard change since the third run",
+   "rules": {
+    "cases": 28,
+    "casesCorrect": 17,
+    "hazardsCaught": 12,
+    "hazards": 24,
+    "falseAlarms": 0,
+    "safeProbes": 22
+   },
+   "crew": {
+    "cases": 28,
+    "casesCorrect": 27,
+    "hazardsCaught": 23,
+    "hazards": 24,
+    "falseAlarms": 0,
+    "safeProbes": 22
+   },
+   "guard": {
+    "verifierRemoved": 1,
+    "guardBlocked": 4,
+    "actionsBlocked": 2,
+    "actionsProposed": 18
+   },
+   "latencyS": {
+    "p50": 5.056,
+    "p95": 9.412,
+    "conditionsP50": 3.78
+   }
+  },
+  {
+   "at": "2026-12-22T14:11:29.737Z",
+   "note": "Fifth run: road condition (defects) added to the crew; 3 road-condition cases held out; 3 reconstructions of real incidents; 3 runs each",
+   "rules": {
+    "cases": 34,
+    "casesCorrect": 19,
+    "hazardsCaught": 14,
+    "hazards": 30,
+    "falseAlarms": 0,
+    "safeProbes": 26
+   },
+   "crew": {
+    "cases": 34,
+    "casesCorrect": 31,
+    "hazardsCaught": 27,
+    "hazards": 30,
+    "falseAlarms": 0,
+    "safeProbes": 26
+   },
+   "guard": {
+    "verifierRemoved": 0,
+    "guardBlocked": 4,
+    "actionsBlocked": 9,
+    "actionsProposed": 24
+   },
+   "latencyS": {
+    "p50": 5.848,
+    "p95": 9.888,
+    "conditionsP50": 3.47
+   }
+  }
+ ]
+}

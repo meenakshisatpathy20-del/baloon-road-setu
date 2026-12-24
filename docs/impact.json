@@ -1,0 +1,170 @@
+{
+  "assumptions": {
+    "visM": 40,
+    "flowPerHour": 900,
+    "adoption": 0,
+    "compliance": 0.8,
+    "reportShare": 0.5,
+    "reactionS": 1.5,
+    "hazardSight": 1,
+    "warnedHeadwayS": 0,
+    "headwayS": 1.2,
+    "desired": {
+      "car": [
+        62,
+        8
+      ],
+      "truck": [
+        50,
+        6
+      ],
+      "bus": [
+        55,
+        6
+      ]
+    },
+    "brakeG": {
+      "car": 0.6,
+      "truck": 0.45,
+      "bus": 0.45
+    },
+    "mix": {
+      "car": 0.65,
+      "truck": 0.25,
+      "bus": 0.1
+    }
+  },
+  "seeds": 20,
+  "rows": [
+    {
+      "advice": "none",
+      "visM": 40,
+      "adoption": 0,
+      "impacts": 72.4,
+      "severe": 48.05,
+      "meanImpactKmh": 30.68812013767738,
+      "maxImpactKmh": 43.738955203885936,
+      "heavyInvolved": 45.95,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": null,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 40,
+      "adoption": 0.1,
+      "impacts": 79.05,
+      "severe": 37.65,
+      "meanImpactKmh": 27.60002719856027,
+      "maxImpactKmh": 43.545693449966606,
+      "heavyInvolved": 50.5,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 416,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 40,
+      "adoption": 0.25,
+      "impacts": 53.2,
+      "severe": 17.6,
+      "meanImpactKmh": 24.498942383587938,
+      "maxImpactKmh": 41.804773422961894,
+      "heavyInvolved": 33,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 334,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 40,
+      "adoption": 0.5,
+      "impacts": 36.25,
+      "severe": 10.9,
+      "meanImpactKmh": 22.519556596961554,
+      "maxImpactKmh": 36.89053798489844,
+      "heavyInvolved": 23.9,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 230,
+      "runs": 20
+    },
+    {
+      "advice": "none",
+      "visM": 80,
+      "adoption": 0,
+      "impacts": 62,
+      "severe": 41.6,
+      "meanImpactKmh": 30.39972745432346,
+      "maxImpactKmh": 41.352623014005346,
+      "heavyInvolved": 38.2,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": null,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 80,
+      "adoption": 0.1,
+      "impacts": 70.3,
+      "severe": 35.45,
+      "meanImpactKmh": 27.875269613031822,
+      "maxImpactKmh": 41.59248819919183,
+      "heavyInvolved": 42.3,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 478,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 80,
+      "adoption": 0.25,
+      "impacts": 45.5,
+      "severe": 14.25,
+      "meanImpactKmh": 24.317676093900683,
+      "maxImpactKmh": 40.47552694693381,
+      "heavyInvolved": 27.8,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 404,
+      "runs": 20
+    },
+    {
+      "advice": "RoadSetu (speed advice)",
+      "visM": 80,
+      "adoption": 0.5,
+      "impacts": 31.4,
+      "severe": 7.75,
+      "meanImpactKmh": 20.44091516944423,
+      "maxImpactKmh": 32.05153781459668,
+      "heavyInvolved": 21,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 338,
+      "runs": 20
+    },
+    {
+      "advice": "+ keep a gap, flash hazards (rejected)",
+      "visM": 40,
+      "adoption": 0.1,
+      "impacts": 98.9,
+      "severe": 46.5,
+      "meanImpactKmh": 27.736906398888124,
+      "maxImpactKmh": 43.404636098632054,
+      "heavyInvolved": 60.7,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 416,
+      "runs": 20
+    },
+    {
+      "advice": "+ keep a gap, flash hazards (rejected)",
+      "visM": 40,
+      "adoption": 0.25,
+      "impacts": 70.2,
+      "severe": 23.55,
+      "meanImpactKmh": 24.603167653548724,
+      "maxImpactKmh": 42.09186835963061,
+      "heavyInvolved": 45.05,
+      "warmupImpacts": 0,
+      "firstWarningMedianS": 334,
+      "runs": 20
+    }
+  ]
+}

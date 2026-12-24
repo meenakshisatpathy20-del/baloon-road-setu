@@ -1,0 +1,166 @@
+{
+  "seeds": 20,
+  "rows": [
+    {
+      "name": "Base case (40 m fog)",
+      "none": {
+        "impacts": 72.4,
+        "severe": 48.05,
+        "meanImpactKmh": 30.68812013767738,
+        "maxImpactKmh": 43.738955203885936,
+        "heavyInvolved": 45.95,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 53.2,
+        "severe": 17.6,
+        "meanImpactKmh": 24.498942383587938,
+        "maxImpactKmh": 41.804773422961894,
+        "heavyInvolved": 33,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 334,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Only half of app drivers follow the advice",
+      "none": {
+        "impacts": 72.4,
+        "severe": 48.05,
+        "meanImpactKmh": 30.68812013767738,
+        "maxImpactKmh": 43.738955203885936,
+        "heavyInvolved": 45.95,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 67.7,
+        "severe": 26.65,
+        "meanImpactKmh": 25.97867691756459,
+        "maxImpactKmh": 42.48496557188939,
+        "heavyInvolved": 42.25,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 334,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Slow reactions (2.5 s, the design value)",
+      "none": {
+        "impacts": 137.15,
+        "severe": 129.2,
+        "meanImpactKmh": 41.822353607834444,
+        "maxImpactKmh": 60.72423299755077,
+        "heavyInvolved": 93.75,
+        "warmupImpacts": 68,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 152.65,
+        "severe": 104.5,
+        "meanImpactKmh": 33.83388289435262,
+        "maxImpactKmh": 59.46305707578239,
+        "heavyInvolved": 102.75,
+        "warmupImpacts": 54,
+        "firstWarningMedianS": 234,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Heavy traffic (1,200 vehicles/h)",
+      "none": {
+        "impacts": 93.4,
+        "severe": 63.75,
+        "meanImpactKmh": 30.904536016484705,
+        "maxImpactKmh": 43.97247838345878,
+        "heavyInvolved": 59.65,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 71.75,
+        "severe": 22,
+        "meanImpactKmh": 24.036706477560166,
+        "maxImpactKmh": 42.82412206679719,
+        "heavyInvolved": 48.7,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 334,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Light traffic (500 vehicles/h)",
+      "none": {
+        "impacts": 46.15,
+        "severe": 28.9,
+        "meanImpactKmh": 30.31919400445878,
+        "maxImpactKmh": 43.86896098906712,
+        "heavyInvolved": 29.5,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 23.85,
+        "severe": 9.7,
+        "meanImpactKmh": 25.66449772953493,
+        "maxImpactKmh": 41.439736292849645,
+        "heavyInvolved": 15.4,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 394,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Night, no fog: unlit road, headlights show a dark obstacle at ~70 m; light traffic",
+      "none": {
+        "impacts": 47.95,
+        "severe": 38.5,
+        "meanImpactKmh": 38.47558797104163,
+        "maxImpactKmh": 53.75258651695153,
+        "heavyInvolved": 29.2,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 25.95,
+        "severe": 10.95,
+        "meanImpactKmh": 28.9833406625469,
+        "maxImpactKmh": 50.824926505178894,
+        "heavyInvolved": 16.15,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 242,
+        "runs": 20
+      }
+    },
+    {
+      "name": "Heavy rain: ~150 m visibility, wet-road braking",
+      "none": {
+        "impacts": 85.8,
+        "severe": 70.55,
+        "meanImpactKmh": 36.311717403985966,
+        "maxImpactKmh": 50.31574199905626,
+        "heavyInvolved": 54.8,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": null,
+        "runs": 20
+      },
+      "some": {
+        "impacts": 77.95,
+        "severe": 32.8,
+        "meanImpactKmh": 25.97536786439978,
+        "maxImpactKmh": 48.305621149020666,
+        "heavyInvolved": 48.95,
+        "warmupImpacts": 0,
+        "firstWarningMedianS": 312,
+        "runs": 20
+      }
+    }
+  ]
+}

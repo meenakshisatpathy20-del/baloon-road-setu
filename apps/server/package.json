@@ -1,0 +1,28 @@
+{
+  "name": "@roadsetu/server",
+  "version": "0.1.0",
+  "description": "RoadSetu server: signals, trust, alerts, the fog forecaster and the Setu agent, on one machine.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "impact": "tsx scripts/impact.ts",
+    "eval-llm": "tsx scripts/eval-llm.ts",
+    "eval-crew": "tsx scripts/eval-crew.ts",
+    "osm-zones": "tsx scripts/osm-zones.ts",
+    "osm-schools": "tsx scripts/osm-schools.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@roadsetu/brain": "0.1.0",
+    "tsx": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
