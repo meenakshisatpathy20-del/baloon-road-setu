@@ -5,6 +5,14 @@ package_update: true
 packages: [git, curl, debian-keyring, debian-archive-keyring, apt-transport-https, gnupg]
 
 write_files:
+  - path: /usr/local/bin/roadsetu-domain
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # This server's public IP, from the instance metadata service, becomes its sslip.io name.
+      T=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+      IP=$(curl -s -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/public-ipv4)
+      sed -i "s/__DOMAIN__/$(echo "$IP" | tr . -).sslip.io/" /etc/caddy/Caddyfile.roadsetu
   - path: /etc/systemd/system/roadsetu.service
     content: |
       [Unit]
@@ -44,8 +52,7 @@ write_files:
 
 runcmd:
   - fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
-  # This server's public IP, from the instance metadata service, becomes its sslip.io name
-  - TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60"); IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4); sed -i "s/__DOMAIN__/$(echo $IP | tr . -).sslip.io/" /etc/caddy/Caddyfile.roadsetu
+  - /usr/local/bin/roadsetu-domain
   # Node 22
   - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   - apt-get install -y nodejs
