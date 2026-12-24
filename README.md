@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| 🌐 **Hosted prototype** | *(AWS address added after deploy)* |
+| 🌐 **Hosted prototype** | [https://13-203-229-251.sslip.io](https://13-203-229-251.sslip.io) |
 | 🎬 **Demo video** | *(link added at submission)* |
 | 🛠️ **Setup instructions** | [Run it yourself](#5-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |

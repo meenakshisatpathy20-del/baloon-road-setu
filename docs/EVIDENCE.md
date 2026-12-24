@@ -27,7 +27,7 @@ This is an estimate built from published effects, not a RoadSetu measurement. Ou
 |---|---|---|
 | Automated tests, including abuse cases | **202 passing** | `npm test` |
 | Fog forecaster on 2 winters it never saw (4,895 real airport reports, 149 onsets) | AUC **0.96**, 85% of onsets caught, **62% fewer false alarms** than the old rule | [`apps/server/ml`](../apps/server/ml) |
-| AI agents against fixed cases, each run 3 times | **32/34 right vs 19/34 for rules alone**, 3/3 real incidents rebuilt, **0 unsafe speeds** reached a driver | [`/scorecard`](https://roadsetu-baloon.indiasouthcentral.cloudapp.azure.com/scorecard) |
+| AI agents against fixed cases, each run 3 times | **32/34 right vs 19/34 for rules alone**, 3/3 real incidents rebuilt, **0 unsafe speeds** reached a driver | [`/scorecard`](https://13-203-229-251.sslip.io/scorecard) |
 | The real road | Both road lines, bends and mandis from OpenStreetMap; 0 of the 225 road segments mapped as lit, so the cab assumes darkness | [`osm-zones.ts`](../apps/server/scripts/osm-zones.ts), [`osm-lit.ts`](../apps/server/scripts/osm-lit.ts) |
 | Real phone | GPS matched to the road line, Hindi voice, vibration and camera work in a phone browser | README §4 |
 | AI cost per run | **2,845 input + 424 output tokens** per Crew run, measured on Azure | [`crew-tokens.ts`](../apps/server/scripts/crew-tokens.ts) |

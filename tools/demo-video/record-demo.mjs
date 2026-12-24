@@ -14,7 +14,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = 'https://roadsetu-baloon.indiasouthcentral.cloudapp.azure.com';
+const SITE = 'https://13-203-229-251.sslip.io';
 const OUT = path.resolve(process.argv[2] || 'demo-out');
 const BEATS = JSON.parse(fs.readFileSync(process.argv[3] || path.join(OUT, 'beats.json'), 'utf8'));
 // 1280x720 CSS pixels rendered at 1.5x = a sharp 1920x1080 frame with text large enough to read.
