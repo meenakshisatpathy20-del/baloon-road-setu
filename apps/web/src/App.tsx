@@ -9,6 +9,7 @@ import { Method } from "./pages/Method";
 import { Scorecard } from "./pages/Scorecard";
 import { Board } from "./pages/Board";
 import { Fleet } from "./pages/Fleet";
+import { Pitch } from "./pages/Pitch";
 
 /** Tiny path router: every screen is one link, so a judge never installs anything. */
 export function navigate(to: string) {
@@ -35,5 +36,6 @@ export function App() {
   if (path.startsWith("/scorecard")) return <Scorecard />;
   if (path.startsWith("/board")) return <Board />;
   if (path.startsWith("/fleet")) return <Fleet />;
+  if (path.startsWith("/pitch")) return <Pitch />;
   return <Landing />;
 }
