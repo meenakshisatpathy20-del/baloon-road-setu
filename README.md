@@ -10,9 +10,9 @@
 | 🌐 **Hosted prototype** | [https://13-203-229-251.sslip.io](https://13-203-229-251.sslip.io) |
 | 🎬 **Demo video** | *(link added at submission)* |
 | 🛠️ **Setup instructions** | [Run it yourself](#6-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
-| 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
+| 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evaluation and measured results](docs/EVALUATION.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
 
-> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#1-putting-a-brain-on-the-pole-the-smart-signboard) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#2-who-pays-fleets-10-paise-at-a-time), [FASTag safe-driving rewards](#3-rewarding-the-careful-driver-fastag-credits), the [offline report queue with resync](#4-when-the-network-dies-the-network-kill-test), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
+> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#1-putting-a-brain-on-the-pole-the-smart-signboard) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#2-who-pays-fleets-10-paise-at-a-time), [FASTag safe-driving rewards](#3-rewarding-the-careful-driver-fastag-credits), the [offline report queue with resync](#4-when-the-network-dies-the-network-kill-test), the safe-driving leaderboard, and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
 
 ---
 
@@ -78,6 +78,8 @@ Fleets pay; **careful drivers earn**. While you drive, the server keeps its own 
 
 ![Cab trip report: 2.5 km, 100% within the advised speed, ₹5 credited to the FASTag of UP12AT4471](docs/img/fastag.png)
 
+Careful driving also becomes a game: after claiming, the driver sees their **rank on a safe-driving leaderboard** (vehicle numbers masked, UP12••4471). A fleet can run it as a weekly challenge between its own drivers.
+
 *Sandbox: no money moves. A real version would be funded by insurers or the road authority and paid through an issuer bank's FASTag API.*
 
 ## 4. When the network dies: the network-kill test
@@ -89,6 +91,12 @@ Highways lose signal exactly where you need it: cuttings, river bridges, long ru
 3. **Resync in milliseconds** when the network is back: oldest first, each report **once** (the server keeps its id), and the footer shows **✅ synced 1 in 24 ms** (measured in the browser test).
 
 ![Network cut: offline mode, the report saved on the phone, pending](docs/img/offline.png)
+
+Back online, the driver hears *"Network is back. Your 1 saved report was sent"*, and the report buttons wait while sending, so nobody taps twice. The control room counts every late report: synced, dropped as too old, or ignored as a duplicate.
+
+![Setu Control: offline sync counts and the safe-driving leaderboard](docs/img/control-sync.png)
+
+**Measured, not claimed** (scripted test [`tools/e2e/network-kill.mjs`](tools/e2e/network-kill.mjs), local server): network loss shown in **39 ms**, report applied **45 ms** after reconnecting, **0** left pending. Full results, a PACMAD usability checklist and the trade-offs table: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 **Guards, so a late report cannot mislead the drivers behind:** the server applies it at its own km only if it is **under 10 minutes old** and **within 5 km** of where the vehicle is now; anything older is dropped and shown as dropped. A damaged entry (checksum mismatch) is never sent.
 
@@ -143,10 +151,16 @@ Open <http://localhost:8080>. Then:
 3. **Fleet API**: get a key → ask a speed (402) → buy ₹10 → **Approve in UPI app (simulated)** → ask again (200, 99 left).
 4. **Home → Rural road at night → Be the driver**: the cab warns of the unlit tractor in Hindi. Drive 2 km or more, press **End trip**, and credit the reward to a FASTag.
 
-Run the tests (all pass, including the new board and payment tests in [`apps/server/test/devices.test.ts`](apps/server/test/devices.test.ts)):
+Run the tests (all pass, including the new board, payment, reward and sync tests in [`apps/server/test/devices.test.ts`](apps/server/test/devices.test.ts)):
 
 ```bash
 npm test
+```
+
+The network-kill test, in a real browser (needs Playwright):
+
+```bash
+BASE=http://localhost:8080 node tools/e2e/network-kill.mjs
 ```
 
 **The ESP32 board in Wokwi:** see [`hardware/esp32-signboard/README.md`](hardware/esp32-signboard/README.md).
@@ -173,6 +187,9 @@ Details: [`infra/aws/DEPLOY.md`](infra/aws/DEPLOY.md). The same server also depl
 | `GET /api/fleet/account?key` | Balance, orders and ledger |
 | `GET /api/rewards/trip?world&vehicleId` | The server's safe-driving record of one trip and its reward |
 | `POST /api/rewards/claim {world, vehicleId, vrn}` | Credits the reward to that vehicle's FASTag, once (sandbox) |
+| `GET /api/rewards/leaderboard[?vrn]` | Safe-driving ranking, numbers masked; with `vrn`, that vehicle's rank |
+| `POST /api/voice {…, queued, queueId, km, agoS}` | A report saved offline, applied once at its own km if recent and plausible |
+| `GET /api/sync?world` | Offline reports synced, dropped and duplicated |
 
 ## 8. Can this work for real?
 

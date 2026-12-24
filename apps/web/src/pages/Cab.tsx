@@ -586,6 +586,7 @@ export function Cab() {
       const msg = L(lang, { hi: "नेटवर्क नहीं है। आपकी रिपोर्ट फ़ोन में सेव है, नेटवर्क आते ही भेज देंगे।", en: "No network. Your report is saved on this phone and will be sent as soon as the network is back.", pa: "ਨੈੱਟਵਰਕ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਹੈ, ਨੈੱਟਵਰਕ ਆਉਂਦੇ ਹੀ ਭੇਜ ਦਿਆਂਗੇ।", bn: "নেটওয়ার্ক নেই। আপনার রিপোর্ট ফোনে সেভ আছে, নেটওয়ার্ক এলেই পাঠানো হবে।" });
       setReply(`💾 ${msg}`);
       speak(msg, lang);
+      try { navigator.vibrate?.([80, 60, 80]); } catch { /* no vibration motor */ }
     };
     const queueable = QUEUEABLE.has(name);
     if (queueable && (lost || !navigator.onLine)) return saveOffline();
@@ -604,9 +605,11 @@ export function Cab() {
   const [queue, setQueue] = useState<Queued[]>(() => loadQueue(world));
   const [synced, setSynced] = useState<{ sent: number; dropped: number; ms: number; at: number } | null>(null);
   const flushing = useRef(false);
+  const [sending, setSending] = useState(false);
   useEffect(() => {
     if (lost || !vehicleId || queue.length === 0 || flushing.current || !navigator.onLine) return;
     flushing.current = true;
+    setSending(true);
     (async () => {
       const t0 = performance.now();
       let sent = 0, dropped = 0;
@@ -623,7 +626,15 @@ export function Cab() {
       }
       saveQueue(world, left);
       setQueue(left);
-      if (sent + dropped > 0) setSynced({ sent, dropped, ms: Math.round(performance.now() - t0), at: Date.now() });
+      if (sent + dropped > 0) {
+        setSynced({ sent, dropped, ms: Math.round(performance.now() - t0), at: Date.now() });
+        if (sent > 0) {
+          const m = L(lang, { hi: `नेटवर्क वापस आया। आपकी ${sent} रिपोर्ट भेज दी गई।`, en: `Network is back. Your ${sent} saved ${sent === 1 ? "report was" : "reports were"} sent.`, pa: `ਨੈੱਟਵਰਕ ਵਾਪਸ ਆਇਆ। ਤੁਹਾਡੀਆਂ ${sent} ਰਿਪੋਰਟਾਂ ਭੇਜ ਦਿੱਤੀਆਂ।`, bn: `নেটওয়ার্ক ফিরে এসেছে। আপনার ${sent}টি রিপোর্ট পাঠানো হয়েছে।` });
+          setReply(`✅ ${m}`);
+          speak(m, lang);
+        }
+      }
+      setSending(false);
       flushing.current = false;
     })();
   }, [lost, queue, vehicleId, world]);
@@ -904,7 +915,7 @@ export function Cab() {
         ) : (
           <>
             <button onClick={() => intent("ahead")}>{t.ahead}</button>
-            <button onClick={() => intent("report_stop")}>{t.stop}</button>
+            <button onClick={() => intent("report_stop")} disabled={sending} aria-busy={sending}>{sending ? "⏳ …" : t.stop}</button>
             <button onClick={() => intent("help")}>{t.help}</button>
             <button onClick={() => setCam(true)}>📷 {t.camera}</button>
           </>
@@ -913,6 +924,7 @@ export function Cab() {
       <div className="cab-foot">
         <span>
           {lost ? "📵 offline · saved map" : "● online"}
+          {sending ? " · ⏳ sending saved reports…" : ""}
           {queue.length > 0 ? ` · 💾 ${queue.length} ${queue.length === 1 ? "report" : "reports"} saved on phone, pending` : ""}
           {synced && Date.now() - synced.at < 15_000 ? ` · ✅ synced ${synced.sent} in ${synced.ms < 1000 ? `${synced.ms} ms` : `${(synced.ms / 1000).toFixed(1)} s`}${synced.dropped ? `, ${synced.dropped} dropped (too old)` : ""}` : ""}
           {age != null && !lost ? ` · ${t.data} ${age < 1 ? "<1" : age} min ${t.old}` : ""}
@@ -1052,13 +1064,16 @@ function FastagReward({ world, vehicleId }: { world: string; vehicleId: string }
   const [r, setR] = useState<any>(null);
   const [vrn, setVrn] = useState("UP12AT4471");
   const [out, setOut] = useState<any>(null);
+  const [board, setBoard] = useState<any>(null);
   useEffect(() => {
     get(`/api/rewards/trip?world=${world}&vehicleId=${vehicleId}`).then(setR).catch(() => {});
   }, [vehicleId]);
   if (!r) return null;
   const claim = async () => {
     const res = await fetch("/api/rewards/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ world, vehicleId, vrn }) });
-    setOut(await res.json());
+    const o = await res.json();
+    setOut(o);
+    if (o.ok) get(`/api/rewards/leaderboard?vrn=${encodeURIComponent(o.vrn)}`).then(setBoard).catch(() => {});
   };
   return (
     <div className="fastag" data-fastag={r.eligible ? "eligible" : "no"}>
@@ -1076,6 +1091,12 @@ function FastagReward({ world, vehicleId }: { world: string; vehicleId: string }
       {out && (out.ok
         ? <div className="note" style={{ margin: "4px 0 0" }} data-claimed>✓ ₹{out.credited} credited to FASTag of <b>{out.vrn}</b> · txn <code>{out.txn}</code> · balance ₹{out.balance} <i>(sandbox)</i></div>
         : <div className="note" style={{ color: "#b42318", margin: "4px 0 0" }}>{out.error}</div>)}
+      {board && (
+        <div className="note" style={{ margin: "6px 0 0" }} data-leaderboard>
+          🏆 <b>Safe-driving leaderboard:</b> you are <b>#{board.yourRank}</b> of {board.total}.{" "}
+          {board.rows.slice(0, 3).map((x: any) => `#${x.rank} ${x.who} · ${x.km} km · ${x.withinPct}%`).join("  ·  ")} <i>(fleets can run this as a weekly challenge)</i>
+        </div>
+      )}
     </div>
   );
 }

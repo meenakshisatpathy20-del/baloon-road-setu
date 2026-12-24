@@ -298,7 +298,7 @@ export function validVrn(v: string): string | null {
   return /^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}$/.test(s) ? s : null;
 }
 
-const wallets = new Map<string, { vrn: string; balance: number; ledger: { at: number; rupees: number; txn: string; note: string }[] }>();
+const wallets = new Map<string, { vrn: string; balance: number; trips?: number; km?: number; pctSum?: number; ledger: { at: number; rupees: number; txn: string; note: string }[] }>();
 const claimed = new Set<string>();
 
 /** Credits the reward to the vehicle's FASTag wallet once per trip (NETC-style transaction id; no money moves). */
@@ -313,6 +313,9 @@ export function claimReward(tripKey: string, vrnIn: string, t: TripRecord | unde
   const w = wallets.get(vrn) ?? { vrn, balance: 0, ledger: [] };
   const txn = "NETC" + randomBytes(5).toString("hex").toUpperCase();
   w.balance += r.rupees;
+  w.trips = (w.trips ?? 0) + 1;
+  w.km = Math.round(((w.km ?? 0) + r.km) * 10) / 10;
+  w.pctSum = (w.pctSum ?? 0) + (r.withinPct ?? 0);
   w.ledger.unshift({ at: Date.now(), rupees: r.rupees, txn, note: `Safe trip ${r.km} km, ${r.withinPct}% within advice (sandbox)` });
   w.ledger.length = Math.min(w.ledger.length, 20);
   wallets.set(vrn, w);
@@ -323,4 +326,28 @@ export function claimReward(tripKey: string, vrnIn: string, t: TripRecord | unde
 export function wallet(vrnIn: string) {
   const vrn = validVrn(vrnIn);
   return vrn ? wallets.get(vrn) ?? { vrn, balance: 0, ledger: [] } : null;
+}
+
+/** The safe-driving leaderboard: vehicles ranked by km driven within the advice. Numbers are masked (UP12••4471). */
+export function leaderboard(limit = 10) {
+  const mask = (v: string) => v.slice(0, 4) + "••" + v.slice(-4);
+  const rows = [...wallets.values()]
+    .filter((w) => (w.trips ?? 0) > 0)
+    .map((w) => ({ vrn: w.vrn, who: mask(w.vrn), trips: w.trips ?? 0, km: w.km ?? 0, withinPct: Math.round((w.pctSum ?? 0) / (w.trips ?? 1)), earned: w.balance, score: Math.round((w.km ?? 0) * ((w.pctSum ?? 0) / (w.trips ?? 1)) / 10) }))
+    .sort((a, b) => b.score - a.score || b.km - a.km);
+  return { rows: rows.slice(0, limit).map(({ vrn, ...r }, i) => ({ rank: i + 1, ...r })), total: rows.length, rankOf: (vrn: string) => rows.findIndex((r) => r.vrn === vrn) + 1 };
+}
+
+/** Offline reports synced per world: how many arrived late, how late, how many were dropped. */
+const syncs = new Map<string, { synced: number; dropped: number; duplicates: number; delays: number[] }>();
+export function noteSync(world: string, what: "synced" | "dropped" | "duplicates", agoS = 0) {
+  const s = syncs.get(world) ?? { synced: 0, dropped: 0, duplicates: 0, delays: [] };
+  s[what]++;
+  if (what === "synced") s.delays = [...s.delays, agoS].slice(-200);
+  syncs.set(world, s);
+}
+export function syncStats(world: string) {
+  const s = syncs.get(world) ?? { synced: 0, dropped: 0, duplicates: 0, delays: [] };
+  const d = [...s.delays].sort((a, b) => a - b);
+  return { synced: s.synced, dropped: s.dropped, duplicates: s.duplicates, medianOfflineS: d.length ? d[Math.floor(d.length / 2)] : null, maxOfflineS: d.length ? d[d.length - 1] : null };
 }

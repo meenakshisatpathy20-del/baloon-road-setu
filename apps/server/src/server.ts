@@ -15,7 +15,7 @@ import { ALERT_SOP, FEEDBACK_ISSUES, World, type WorldState } from "./world.js";
 
 /** Ids of offline-queued reports already applied, so a resync never counts one twice. */
 const seenQueued = new Set<string>();
-import { applyPayment, boardFrame, boardHeartbeat, boardList, boardText, charge, createFleet, createOrder, fleetByKey, fleetView, PACKS, SANDBOX_VPA, sandboxGatewayEvent, tripReward, claimReward, wallet, REWARD } from "./devices.js";
+import { applyPayment, boardFrame, boardHeartbeat, boardList, boardText, charge, createFleet, createOrder, fleetByKey, fleetView, PACKS, SANDBOX_VPA, sandboxGatewayEvent, tripReward, claimReward, wallet, REWARD, leaderboard, noteSync, syncStats } from "./devices.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 const WEB_DIST = resolve(fileURLToPath(new URL("../../web/dist", import.meta.url)));
@@ -491,6 +491,18 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
     return w ? json(res, 200, { ...w, sandbox: true }) : json(res, 400, { error: "Give a vehicle number like UP12AT4471" });
   }
 
+  if (req.method === "GET" && path === "/api/rewards/leaderboard") {
+    const b = leaderboard();
+    const vrn = String(url.searchParams.get("vrn") ?? "").toUpperCase().replace(/\s/g, "");
+    return json(res, 200, { rows: b.rows, total: b.total, yourRank: vrn ? b.rankOf(vrn) || null : null, sandbox: true });
+  }
+
+  if (req.method === "GET" && path === "/api/sync") {
+    const e = getWorld(url.searchParams.get("world"));
+    if (!e) return json(res, 404, { error: "Unknown world" });
+    return json(res, 200, syncStats(e.world.id));
+  }
+
   // Every board node of a world with its health, for the control room.
   if (req.method === "GET" && path === "/api/boards") {
     const e = getWorld(url.searchParams.get("world"));
@@ -759,9 +771,10 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
     if (body.queued) {
       const qid = String(body.queueId ?? "").slice(0, 40);
       const ago = Number(body.agoS), qkm = Number(body.km);
-      if (!qid || seenQueued.has(qid)) return json(res, 200, { reply: "", duplicate: true });
-      if (!(ago >= 0 && ago <= 600) || !Number.isFinite(qkm) || Math.abs(qkm - live.km) > 5) return json(res, 422, { error: "Queued report too old or too far from this vehicle", dropped: true });
+      if (!qid || seenQueued.has(qid)) { noteSync(e.world.id, "duplicates"); return json(res, 200, { reply: "", duplicate: true }); }
+      if (!(ago >= 0 && ago <= 600) || !Number.isFinite(qkm) || Math.abs(qkm - live.km) > 5) { noteSync(e.world.id, "dropped"); return json(res, 422, { error: "Queued report too old or too far from this vehicle", dropped: true }); }
       seenQueued.add(qid);
+      noteSync(e.world.id, "synced", ago);
       if (seenQueued.size > 5000) seenQueued.clear();
       me = { ...live, km: qkm };
       e.world.log("voice", `Synced a report ${me.km.toFixed(1)} km, made ${Math.round(ago)} s ago while ${id} was offline`);

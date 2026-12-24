@@ -85,3 +85,13 @@ describe("safe-driving rewards to FASTag (sandbox)", () => {
     expect(c.within).toBe(c.sec);
   });
 });
+
+describe("leaderboard and offline sync stats", () => {
+  it("ranks claimed trips with masked numbers, and counts synced, dropped and duplicate reports", async () => {
+    const { leaderboard, noteSync, syncStats } = await import("../src/devices.js");
+    const b = leaderboard();
+    for (const r of b.rows) expect(r.who).toMatch(/^.{4}••.{4}$/);
+    noteSync("t-sync", "synced", 40); noteSync("t-sync", "synced", 90); noteSync("t-sync", "dropped"); noteSync("t-sync", "duplicates");
+    expect(syncStats("t-sync")).toMatchObject({ synced: 2, dropped: 1, duplicates: 1, maxOfflineS: 90 });
+  });
+});

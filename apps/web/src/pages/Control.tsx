@@ -246,6 +246,7 @@ export function Control() {
               </div>
             )}
             <Boards world={world} />
+            <SyncCard world={world} />
             <CrewCard crew={state.crew} autoCrew={state.autoCrew} demoSeason={state.demoSeason} act={act} terrain={state.corridor.terrain ?? (state.corridor.hill ? "hill" : "plains")} corridorId={state.corridor.id} openRoad={(id) => ensureSandbox(world, setWorld, id).then(() => undefined)} />
             <FusionCard world={world} computedAt={state.snapshot.computedAt} />
             <AIScenario world={world} state={state} setWorld={setWorld} store={scenario} />
@@ -844,6 +845,36 @@ function Boards({ world }: { world: string }) {
       ) : (
         <p className="note">No board is reporting. Open <a href={`/board?world=${world}`}>Smart signboard</a> to switch on three simulated nodes, or flash the ESP32 sketch in <code>hardware/esp32-signboard</code>.</p>
       )}
+    </div>
+  );
+}
+
+/** Offline-first, seen from the control room: reports that phones saved with no network and sent later. */
+function SyncCard({ world }: { world: string }) {
+  const [s, setS] = useState<any>(null);
+  const [lb, setLb] = useState<any>(null);
+  useEffect(() => {
+    let on = true;
+    const load = () => {
+      get(`/api/sync?world=${world}`).then((r) => on && setS(r)).catch(() => {});
+      get(`/api/rewards/leaderboard`).then((r) => on && setLb(r)).catch(() => {});
+    };
+    load();
+    const id = setInterval(load, 3000);
+    return () => { on = false; clearInterval(id); };
+  }, [world]);
+  if (!s) return null;
+  return (
+    <div className="card" style={{ padding: 16 }} data-sync>
+      <div className="panel-k">OFFLINE SYNC · REPORTS MADE WITH NO NETWORK</div>
+      <div className="evidence">
+        <div className="ev-row"><span className="ev-who">✅ synced</span><span className="ev-what"><b>{s.synced}</b> reports applied at the km where they were made{s.medianOfflineS != null ? ` · median ${s.medianOfflineS} s offline, longest ${s.maxOfflineS} s` : ""}</span></div>
+        <div className="ev-row"><span className="ev-who">🗑️ dropped</span><span className="ev-what"><b>{s.dropped}</b> too old (over 10 min) or too far (over 5 km) to be safe</span></div>
+        <div className="ev-row"><span className="ev-who">♻️ duplicates</span><span className="ev-what"><b>{s.duplicates}</b> resent by a phone and ignored (each report counts once)</span></div>
+      </div>
+      {lb?.rows?.length ? (
+        <p className="note" style={{ marginTop: 8 }} data-leaderboard>🏆 Safe-driving leaderboard (FASTag, sandbox): {lb.rows.slice(0, 3).map((x: any) => `#${x.rank} ${x.who} ${x.km} km · ${x.withinPct}%`).join(" · ")}</p>
+      ) : null}
     </div>
   );
 }
