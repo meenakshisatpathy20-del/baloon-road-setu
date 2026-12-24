@@ -12,7 +12,7 @@
 | 🛠️ **Setup instructions** | [Run it yourself](#5-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
 
-> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#2-the-physical-device-a-smart-signboard-node) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#3-smart-payments-fleets-pay-10-paise-per-live-speed), [FASTag safe-driving rewards](#safe-driving-rewards-to-fastag-new), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
+> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#2-the-physical-device-a-smart-signboard-node) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#3-smart-payments-fleets-pay-10-paise-per-live-speed), [FASTag safe-driving rewards](#safe-driving-rewards-to-fastag-new), the [offline report queue with resync](#works-with-no-network-the-network-kill-test-new), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
 
 ---
 
@@ -65,6 +65,20 @@ Fleets pay; **careful drivers earn**. At the end of a trip the cab shows the **s
 ![Cab trip report: 2.5 km, 100% within the advised speed, ₹5 credited to the FASTag of UP12AT4471](docs/img/fastag.png)
 
 *Sandbox: no money moves. A real version would be funded by insurers or the road authority and paid through an issuer bank's FASTag API.* Endpoints: `GET /api/rewards/trip?world&vehicleId`, `POST /api/rewards/claim {world, vehicleId, vrn}`, `GET /api/rewards/wallet?vrn`.
+
+### Works with no network: the network-kill test (new)
+
+Highways lose signal for minutes. The cab is **offline-first**:
+
+1. **The phone knows at once** (airplane mode, no tower): the screen says *Offline mode* and keeps the saved road map, zone limits and voice.
+2. **Reports are saved on the phone, not lost.** "Vehicle stopped", a fog estimate or a camera reading made offline is stored on the device with the **km where it was made** and a checksum, and the driver hears *"Your report is saved on this phone"*. The footer shows **💾 1 report saved on phone, pending**.
+3. **Resync in milliseconds** when the network is back: oldest first, each report **once** (the server keeps its id), and the footer shows **✅ synced 1 in 24 ms** (measured in the browser test).
+
+![Network cut: offline mode, the report saved on the phone, pending](docs/img/offline.png)
+
+**Guards, so a delayed report cannot mislead drivers behind:** the server applies it at its own km only if it is **under 10 minutes old** and **within 5 km** of where the vehicle is now; anything older is dropped and counted as dropped on screen. A damaged entry (checksum mismatch) is never sent.
+
+**Trade-off, stated plainly:** signals flow one way (server → road), and every report is an *append* (a new reading), never an edit of shared data. So there are no write conflicts to merge, and a simple queue with ids is enough; heavier sync machinery (CRDTs) would add complexity for no gain here. We chose **availability over freshness**: offline, the cab keeps advising from the saved map and says how old its data is, rather than going silent.
 
 ## 4. The rest of the system (previously developed)
 

@@ -13,6 +13,30 @@ write_files:
       T=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
       IP=$(curl -s -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/public-ipv4)
       sed -i "s/__DOMAIN__/$(echo "$IP" | tr . -).sslip.io/" /etc/caddy/Caddyfile.roadsetu
+  # Every 5 minutes: if GitHub has a new commit, rebuild and restart (no login needed to update the site).
+  - path: /usr/local/bin/roadsetu-update
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      export HOME=/root
+      cd /opt/roadsetu || exit 0
+      git config --global --add safe.directory /opt/roadsetu
+      old=$(git rev-parse HEAD)
+      git fetch -q --depth 1 origin main && git reset -q --hard origin/main || exit 0
+      [ "$(git rev-parse HEAD)" = "$old" ] && exit 0
+      npm ci && npm run build -w @roadsetu/brain && npm run build -w @roadsetu/web && chown -R roadsetu /opt/roadsetu && systemctl restart roadsetu
+  - path: /etc/systemd/system/roadsetu-update.service
+    content: |
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/roadsetu-update
+  - path: /etc/systemd/system/roadsetu-update.timer
+    content: |
+      [Timer]
+      OnBootSec=5min
+      OnUnitActiveSec=5min
+      [Install]
+      WantedBy=timers.target
   - path: /etc/systemd/system/roadsetu.service
     content: |
       [Unit]
@@ -72,5 +96,5 @@ runcmd:
   - git clone --depth 1 https://github.com/meenakshisatpathy20-del/baloon-road-setu.git /opt/roadsetu
   - cd /opt/roadsetu && npm ci && npm run build -w @roadsetu/brain && npm run build -w @roadsetu/web
   - chown -R roadsetu /opt/roadsetu
-  - systemctl daemon-reload && systemctl enable --now roadsetu
+  - systemctl daemon-reload && systemctl enable --now roadsetu && systemctl enable --now roadsetu-update.timer
   - systemctl restart caddy

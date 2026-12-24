@@ -427,7 +427,14 @@ export function Cab() {
     return liveSocket({ world, role: "cab", vehicleId }, (m) => { if (m.type === "cab" && m.state) { cabAt.current = Date.now(); setCab(m.state); } }, setLastBeat);
   }, [vehicleId, world]);
 
-  const lost = vehicleId != null && Date.now() - lastBeat > LOST_AFTER_MS;
+  // The phone says at once when it loses the network (airplane mode, no signal); missed heartbeats catch the rest.
+  const [netOn, setNetOn] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const on = () => setNetOn(true), off = () => setNetOn(false);
+    addEventListener("online", on); addEventListener("offline", off);
+    return () => { removeEventListener("online", on); removeEventListener("offline", off); };
+  }, []);
+  const lost = vehicleId != null && (!netOn || Date.now() - lastBeat > LOST_AFTER_MS);
   const offline = lost && cab ? offlineView(cab, road?.corridor ?? savedCorridor(world), gpsSpeed.current, cabAt.current, lang) : null;
   const msg: CabMessage | null = offRoad
     ? { state: "nodata", title: L(lang, { hi: "इस सड़क पर नहीं", en: "Not on this road", pa: "ਇਸ ਸੜਕ 'ਤੇ ਨਹੀਂ", bn: "এই রাস্তায় নেই" }), line: gpsNote, big: null, maxKmh: null, spoken: "" }
@@ -572,15 +579,54 @@ export function Cab() {
 
   async function intent(name: string, extra: Record<string, unknown> = {}) {
     if (!vehicleId) return;
+    // Store-and-forward: a report made with no network is saved on the phone at this km, and sent on reconnect.
+    const saveOffline = () => {
+      const item = sealQueued({ id: `${vehicleId}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, intent: name, extra, km: cab?.km ?? 0, at: Date.now() });
+      setQueue((q) => { const n = [...q, item].slice(-50); saveQueue(world, n); return n; });
+      const msg = L(lang, { hi: "नेटवर्क नहीं है। आपकी रिपोर्ट फ़ोन में सेव है, नेटवर्क आते ही भेज देंगे।", en: "No network. Your report is saved on this phone and will be sent as soon as the network is back.", pa: "ਨੈੱਟਵਰਕ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਹੈ, ਨੈੱਟਵਰਕ ਆਉਂਦੇ ਹੀ ਭੇਜ ਦਿਆਂਗੇ।", bn: "নেটওয়ার্ক নেই। আপনার রিপোর্ট ফোনে সেভ আছে, নেটওয়ার্ক এলেই পাঠানো হবে।" });
+      setReply(`💾 ${msg}`);
+      speak(msg, lang);
+    };
+    const queueable = QUEUEABLE.has(name);
+    if (queueable && (lost || !navigator.onLine)) return saveOffline();
     try {
       const r = await post<{ reply: string }>("/api/voice", { world, vehicleId, intent: name, lang, ...extra });
       if (name === "visibility") trip.current.vis++;
       setReply(r.reply);
       speak(r.reply, lang);
     } catch (e) {
+      if (queueable && e instanceof TypeError) return saveOffline(); // fetch failed: no network
       setReply((e as Error).message);
     }
   }
+
+  // The offline queue, and the resync when the network is back: oldest first, each once, timed.
+  const [queue, setQueue] = useState<Queued[]>(() => loadQueue(world));
+  const [synced, setSynced] = useState<{ sent: number; dropped: number; ms: number; at: number } | null>(null);
+  const flushing = useRef(false);
+  useEffect(() => {
+    if (lost || !vehicleId || queue.length === 0 || flushing.current || !navigator.onLine) return;
+    flushing.current = true;
+    (async () => {
+      const t0 = performance.now();
+      let sent = 0, dropped = 0;
+      const left: Queued[] = [];
+      for (const q of queue) {
+        if (!checkQueued(q)) { dropped++; continue; } // damaged in storage: never send a changed report
+        try {
+          await post("/api/voice", { world, vehicleId, intent: q.intent, lang, ...q.extra, queued: true, queueId: q.id, km: q.km, agoS: Math.round((Date.now() - q.at) / 1000) });
+          sent++;
+        } catch (e) {
+          if (e instanceof TypeError) left.push(q); // still offline: keep it
+          else dropped++; // the server refused it (too old, too far): drop it, it would mislead
+        }
+      }
+      saveQueue(world, left);
+      setQueue(left);
+      if (sent + dropped > 0) setSynced({ sent, dropped, ms: Math.round(performance.now() - t0), at: Date.now() });
+      flushing.current = false;
+    })();
+  }, [lost, queue, vehicleId, world]);
 
   /** A visibility answer, spoken or tapped: one medium-trust reading at this phone's position. */
   function answerVisibility(visM: number, camera = false) {
@@ -866,7 +912,9 @@ export function Cab() {
       </div>
       <div className="cab-foot">
         <span>
-          {lost ? "📵 offline · saved map" : "● live"}
+          {lost ? "📵 offline · saved map" : "● online"}
+          {queue.length > 0 ? ` · 💾 ${queue.length} ${queue.length === 1 ? "report" : "reports"} saved on phone, pending` : ""}
+          {synced && Date.now() - synced.at < 15_000 ? ` · ✅ synced ${synced.sent} in ${synced.ms < 1000 ? `${synced.ms} ms` : `${(synced.ms / 1000).toFixed(1)} s`}${synced.dropped ? `, ${synced.dropped} dropped (too old)` : ""}` : ""}
           {age != null && !lost ? ` · ${t.data} ${age < 1 ? "<1" : age} min ${t.old}` : ""}
           {cab?.simulatedFleet ? " · 🎭 simulated fleet" : ""}
         </span>
@@ -1030,4 +1078,23 @@ function FastagReward({ world, vehicleId }: { world: string; vehicleId: string }
         : <div className="note" style={{ color: "#b42318", margin: "4px 0 0" }}>{out.error}</div>)}
     </div>
   );
+}
+
+/** Reports a driver can make offline; questions ("what is ahead?") need the server and are not queued. */
+const QUEUEABLE = new Set(["report_stop", "visibility", "road_defect", "confirm_crash"]);
+type Queued = { id: string; intent: string; extra: Record<string, unknown>; km: number; at: number; sum: string };
+/** A short checksum over the report, checked before sending: a changed or half-written entry is never sent. */
+function sumOf(q: Omit<Queued, "sum">): string {
+  const t = JSON.stringify([q.id, q.intent, q.extra, q.km, q.at]);
+  let h = 2166136261;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(16);
+}
+function sealQueued(q: Omit<Queued, "sum">): Queued { return { ...q, sum: sumOf(q) }; }
+function checkQueued(q: Queued): boolean { return q && typeof q.id === "string" && q.sum === sumOf(q); }
+function loadQueue(world: string): Queued[] {
+  try { const v = JSON.parse(localStorage.getItem(`roadsetu:queue:${world}`) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function saveQueue(world: string, q: Queued[]) {
+  try { localStorage.setItem(`roadsetu:queue:${world}`, JSON.stringify(q)); } catch { /* storage full or blocked */ }
 }

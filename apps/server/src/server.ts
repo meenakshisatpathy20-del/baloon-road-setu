@@ -12,6 +12,9 @@ import { DEMO_SEASONS, liveWeather, runCrew, waypointAt } from "./crew.js";
 import { llmConfig, llmStatus } from "./llm.js";
 import { FleetSim, foggyMorning, ruralNight, ScenarioRunner } from "./sim.js";
 import { ALERT_SOP, FEEDBACK_ISSUES, World, type WorldState } from "./world.js";
+
+/** Ids of offline-queued reports already applied, so a resync never counts one twice. */
+const seenQueued = new Set<string>();
 import { applyPayment, boardFrame, boardHeartbeat, boardList, boardText, charge, createFleet, createOrder, fleetByKey, fleetView, PACKS, SANDBOX_VPA, sandboxGatewayEvent, tripReward, claimReward, wallet, REWARD } from "./devices.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -748,8 +751,21 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
   if (path === "/api/voice") {
     const id = String(body.vehicleId ?? "");
     const lang: Lang = LANGS.includes(body.lang) ? body.lang : "hi";
-    const me = e.world.positions.get(id);
-    if (!me) return json(res, 404, { error: "Unknown vehicle" });
+    const live = e.world.positions.get(id);
+    if (!live) return json(res, 404, { error: "Unknown vehicle" });
+    // A report the phone saved while offline (store-and-forward). It counts at the km where it was made,
+    // only if it is recent (10 min) and plausible (within 5 km of where the vehicle is now), and only once.
+    let me = live;
+    if (body.queued) {
+      const qid = String(body.queueId ?? "").slice(0, 40);
+      const ago = Number(body.agoS), qkm = Number(body.km);
+      if (!qid || seenQueued.has(qid)) return json(res, 200, { reply: "", duplicate: true });
+      if (!(ago >= 0 && ago <= 600) || !Number.isFinite(qkm) || Math.abs(qkm - live.km) > 5) return json(res, 422, { error: "Queued report too old or too far from this vehicle", dropped: true });
+      seenQueued.add(qid);
+      if (seenQueued.size > 5000) seenQueued.clear();
+      me = { ...live, km: qkm };
+      e.world.log("voice", `Synced a report ${me.km.toFixed(1)} km, made ${Math.round(ago)} s ago while ${id} was offline`);
+    }
     switch (body.intent) {
       case "ack":
         e.world.acknowledge(id);
@@ -783,7 +799,7 @@ async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
       case "visibility": {
         const visM = Number(body.visM);
         const camera = body.camera === true;
-        const r = e.world.reportVisibility(id, visM, citizenId(req), camera ? "phone_camera" : "driver_voice");
+        const r = e.world.reportVisibility(id, visM, citizenId(req), camera ? "phone_camera" : "driver_voice", body.queued ? me.km : undefined);
         if (!r) return json(res, 429, { reply: L(lang, { hi: "Aapki jaankari mil chuki hai. Dhanyavaad.", en: "We already have your report. Thank you.", pa: "ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਮਿਲ ਚੁੱਕੀ ਹੈ। ਧੰਨਵਾਦ।", bn: "আপনার তথ্য পেয়েছি। ধন্যবাদ।" }) });
         return json(res, 200, {
           reply: L(lang, {

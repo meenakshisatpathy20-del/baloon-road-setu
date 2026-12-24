@@ -881,8 +881,9 @@ export class World {
     return { senderId: vehicleId, why: "driven" };
   }
 
-  reportVisibility(vehicleId: string, visM: number, net?: string, source: "driver_voice" | "phone_camera" = "driver_voice"): Reading | null {
-    const me = this.positions.get(vehicleId);
+  reportVisibility(vehicleId: string, visM: number, net?: string, source: "driver_voice" | "phone_camera" = "driver_voice", atKm?: number): Reading | null {
+    const live = this.positions.get(vehicleId);
+    const me = live && atKm != null ? { ...live, km: atKm } : live;
     const now = this.clock();
     if (!me || !(visM >= 5 && visM <= 2000)) return null;
     const last = this.visAnswer.get(vehicleId);
