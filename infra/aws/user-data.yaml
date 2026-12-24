@@ -1,0 +1,69 @@
+#cloud-config
+# RoadSetu on one AWS EC2 server, launched from the EC2 console: paste this file as "User data".
+# It finds its own public IP at boot and serves https://<ip-with-dashes>.sslip.io (free DNS, Let's Encrypt via Caddy).
+package_update: true
+packages: [git, curl, debian-keyring, debian-archive-keyring, apt-transport-https, gnupg]
+
+write_files:
+  - path: /etc/systemd/system/roadsetu.service
+    content: |
+      [Unit]
+      Description=RoadSetu signal server
+      After=network-online.target ollama.service
+      [Service]
+      User=roadsetu
+      WorkingDirectory=/opt/roadsetu
+      Environment=PORT=8080
+      Environment=LLM_URL=http://127.0.0.1:11434/v1
+      Environment=LLM_MODEL=qwen2.5:1.5b
+      Environment=STATE_DIR=/var/lib/roadsetu
+      Environment=LLM_TIMEOUT_MS=15000
+      CPUWeight=200
+      ExecStart=/usr/bin/npm run start -w @roadsetu/server
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+  # The model must never starve the signal server: one request at a time, one model in memory,
+  # at most 6 GB of the 16 GB, and a lower CPU priority than Node.
+  - path: /etc/systemd/system/ollama.service.d/limits.conf
+    content: |
+      [Service]
+      Environment=OLLAMA_NUM_PARALLEL=1
+      Environment=OLLAMA_MAX_LOADED_MODELS=1
+      Environment=OLLAMA_KEEP_ALIVE=24h
+      Environment=OLLAMA_HOST=127.0.0.1:11434
+      MemoryMax=2200M
+      CPUWeight=50
+      Nice=10
+  - path: /etc/caddy/Caddyfile.roadsetu
+    content: |
+      __DOMAIN__ {
+        encode gzip
+        reverse_proxy 127.0.0.1:8080
+      }
+
+runcmd:
+  - fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  # This server's public IP, from the instance metadata service, becomes its sslip.io name
+  - TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60"); IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4); sed -i "s/__DOMAIN__/$(echo $IP | tr . -).sslip.io/" /etc/caddy/Caddyfile.roadsetu
+  # Node 22
+  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+  - apt-get install -y nodejs
+  # Caddy: automatic HTTPS (phones only allow GPS, camera and microphone on HTTPS)
+  - curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  - curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt -o /etc/apt/sources.list.d/caddy-stable.list
+  - apt-get update && apt-get install -y caddy
+  - cp /etc/caddy/Caddyfile.roadsetu /etc/caddy/Caddyfile
+  # The language model, on this machine: no cloud AI service
+  - curl -fsSL https://ollama.com/install.sh | sh
+  - systemctl daemon-reload && systemctl enable --now ollama
+  # cloud-init runs without HOME, and ollama refuses to start without one
+  - sleep 5 && HOME=/root ollama pull qwen2.5:1.5b
+  # RoadSetu
+  - useradd --system --create-home roadsetu || true
+  - mkdir -p /var/lib/roadsetu && chown roadsetu /var/lib/roadsetu
+  - git clone --depth 1 https://github.com/meenakshisatpathy20-del/baloon-road-setu.git /opt/roadsetu
+  - cd /opt/roadsetu && npm ci && npm run build -w @roadsetu/brain && npm run build -w @roadsetu/web
+  - chown -R roadsetu /opt/roadsetu
+  - systemctl daemon-reload && systemctl enable --now roadsetu
+  - systemctl restart caddy

@@ -16,3 +16,13 @@ It prints the site address, `https://<ip-with-dashes>.sslip.io`, and the staff c
 | Server | `t3.medium` (2 vCPU, 4 GB), about US$35–40 a month with disk and IP | `INSTANCE_TYPE=t3.small` (no model: rules write the text) |
 
 Only ports 80 and 443 are open; there is no SSH. Watch the start-up with the `Progress` command the script prints. The script also prints the tear-down command (terminate the server, then release the IP).
+
+## Without CloudShell: launch from the EC2 console
+
+1. **EC2 → Launch instance.** Name `roadsetu-baloon`; image **Ubuntu Server 24.04 LTS**; type **t3.medium**; key pair: *Proceed without a key pair*.
+2. **Network settings:** tick **Allow HTTPS traffic** and **Allow HTTP traffic** from the internet; untick SSH.
+3. **Storage:** 25 GiB gp3.
+4. **Advanced details → User data:** paste [`user-data.yaml`](user-data.yaml).
+5. **Launch.** Copy the instance's **Public IPv4 address**, e.g. `13.233.10.5`. About 10 minutes later the site is at `https://13-233-10-5.sslip.io`.
+
+The public IP changes if the server is stopped and started; attach an Elastic IP to keep it fixed.
