@@ -7,9 +7,9 @@
 
 | | |
 |---|---|
-| 🌐 **Hosted prototype** | [https://roadsetu-baloon.indiasouthcentral.cloudapp.azure.com](https://roadsetu-baloon.indiasouthcentral.cloudapp.azure.com) |
+| 🌐 **Hosted prototype** | *(AWS address added after deploy)* |
 | 🎬 **Demo video** | *(link added at submission)* |
-| 🛠️ **Setup instructions** | [Run it yourself](#5-run-it-yourself) · [Deploy on Azure](infra/azure/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
+| 🛠️ **Setup instructions** | [Run it yourself](#5-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
 
 > **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#2-the-physical-device-a-smart-signboard-node) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#3-smart-payments-fleets-pay-10-paise-per-live-speed), [FASTag safe-driving rewards](#safe-driving-rewards-to-fastag-new), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
@@ -117,13 +117,13 @@ npm test
 
 **The ESP32 board in Wokwi:** see [`hardware/esp32-signboard/README.md`](hardware/esp32-signboard/README.md).
 
-**Deploy on Azure** (one VM, HTTPS, about 10 minutes):
+**Deploy** (one server, HTTPS, about 10 minutes). The hosted prototype runs on **AWS EC2** in Mumbai, from AWS CloudShell:
 
 ```bash
-./infra/azure/deploy.sh roadsetu-baloon
+bash infra/aws/deploy.sh
 ```
 
-Details: [`infra/azure/DEPLOY.md`](infra/azure/DEPLOY.md). Without a language model every feature still works: the rules write the text.
+Details: [`infra/aws/DEPLOY.md`](infra/aws/DEPLOY.md). The same server also deploys on Azure: [`infra/azure/DEPLOY.md`](infra/azure/DEPLOY.md). Without a language model every feature still works: the rules write the text.
 
 ## 6. API reference (new endpoints)
 
@@ -165,6 +165,6 @@ Details: [`infra/azure/DEPLOY.md`](infra/azure/DEPLOY.md). Without a language mo
 - **Models:** Qwen 2.5 (Apache 2.0) with Ollama (MIT) on our server; GPT-4.1-mini on Azure OpenAI as an option.
 - **Software:** Node.js, TypeScript, React, Vite, three.js, ws, qrcode, vitest, Playwright, scikit-learn, Caddy.
 - **Hardware libraries:** Arduino-ESP32, Adafruit SSD1306, Adafruit GFX, Adafruit NeoPixel; simulator: Wokwi.
-- **Standards:** UPI deep links (NPCI), OASIS CAP 1.2, IRC road codes. **Fonts:** Noto (SIL OFL). **Hosting:** Microsoft Azure.
+- **Standards:** UPI deep links (NPCI), OASIS CAP 1.2, IRC road codes. **Fonts:** Noto (SIL OFL). **Hosting:** Amazon Web Services (EC2), sslip.io; Microsoft Azure also supported.
 
 MIT licence: see [LICENSE](LICENSE).
