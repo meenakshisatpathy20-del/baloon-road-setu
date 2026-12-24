@@ -7,7 +7,7 @@ az login
 ./infra/azure/deploy.sh roadsetu-baloon
 ```
 
-About 10 minutes later the site is at `https://13-203-229-251.sslip.io`. The script prints the staff code for the control room.
+About 10 minutes later the site is at `https://3-109-201-187.sslip.io`. The script prints the staff code for the control room.
 
 | Setting | Default | Change with |
 |---|---|---|

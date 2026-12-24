@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| 🌐 **Hosted prototype** | [https://13-203-229-251.sslip.io](https://13-203-229-251.sslip.io) |
+| 🌐 **Hosted prototype** | [https://3-109-201-187.sslip.io](https://3-109-201-187.sslip.io) |
 | 🎬 **Demo video** | *(link added at submission)* |
 | 🛠️ **Setup instructions** | [Run it yourself](#6-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evaluation and measured results](docs/EVALUATION.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
@@ -28,7 +28,7 @@ The road already "knows" what is going on. The cars ahead braked; a toll booth s
 
 ![The foggy-morning replay: grey, then the distant warning in Hindi, then red](docs/img/replay.gif)
 
-> **Try it in two minutes:** open the [hosted prototype](https://13-203-229-251.sslip.io) → **Smart Board** (watch three roadside boards step down to a hazard) → **Fleet API** (pay ₹10 by sandbox UPI and get a safe speed) → **Home → Be the driver** (the cab talks to you). Everything simulated is labelled on screen.
+> **Try it in two minutes:** open the [hosted prototype](https://3-109-201-187.sslip.io) → **Smart Board** (watch three roadside boards step down to a hazard) → **Fleet API** (pay ₹10 by sandbox UPI and get a safe speed) → **Home → Be the driver** (the cab talks to you). Everything simulated is labelled on screen.
 
 ## 1. Putting a brain on the pole: the smart signboard
 

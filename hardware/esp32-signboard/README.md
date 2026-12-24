@@ -15,7 +15,7 @@ In the field the OLED becomes an LED matrix, Wi-Fi becomes a 4G or NB-IoT modem,
 1. Open <https://wokwi.com> → **New project → ESP32**.
 2. Paste [`sketch.ino`](sketch.ino) into `sketch.ino`, and [`diagram.json`](diagram.json) into `diagram.json`.
 3. In **Library Manager**, add the libraries in [`libraries.txt`](libraries.txt).
-4. In `sketch.ino`, set `SERVER` to the hosted site, e.g. `https://13-203-229-251.sslip.io`, and `KM` / `DIR` for the board's place.
+4. In `sketch.ino`, set `SERVER` to the hosted site, e.g. `https://3-109-201-187.sslip.io`, and `KM` / `DIR` for the board's place.
 5. Press **▶**. The serial monitor prints each reply; the OLED shows the speeds; the LED takes the board colour. In **Setu Control**, the board appears as **📟 ESP32 · online**.
 
 Wokwi's simulated ESP32 joins the `Wokwi-GUEST` Wi-Fi and reaches the internet. Stop the simulation and, about 15 s later, the control room shows the board **offline**.
