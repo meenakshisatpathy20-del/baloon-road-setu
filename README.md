@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | 🌐 **Hosted prototype** | [https://3-109-201-187.sslip.io](https://3-109-201-187.sslip.io) |
-| 🎬 **Demo video** | *(link added at submission)* |
+| 🎬 **Demo video** | 4 min 24 s, uploaded with the submission: a live recording of this prototype |
 | 🛠️ **Setup instructions** | [Run it yourself](#6-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evaluation and measured results](docs/EVALUATION.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
 
