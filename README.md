@@ -9,30 +9,40 @@
 |---|---|
 | 🌐 **Hosted prototype** | [https://13-203-229-251.sslip.io](https://13-203-229-251.sslip.io) |
 | 🎬 **Demo video** | *(link added at submission)* |
-| 🛠️ **Setup instructions** | [Run it yourself](#5-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
+| 🛠️ **Setup instructions** | [Run it yourself](#6-run-it-yourself) · [Deploy on AWS](infra/aws/DEPLOY.md) · [Flash the ESP32 board](hardware/esp32-signboard/README.md) |
 | 📚 **Deep dive** | [docs/DETAILS.md](docs/DETAILS.md) · [Evidence and pilot plan](docs/EVIDENCE.md) |
 
-> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#2-the-physical-device-a-smart-signboard-node) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#3-smart-payments-fleets-pay-10-paise-per-live-speed), [FASTag safe-driving rewards](#safe-driving-rewards-to-fastag-new), the [offline report queue with resync](#works-with-no-network-the-network-kill-test-new), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
+> **Disclosures (Rules 5 and 7).** RoadSetu's core (the block-signal engine, the driver cab, the control room) was **developed by me before this hackathon**, in December 2026. **New in this round** for Baloon: the [smart signboard node](#1-putting-a-brain-on-the-pole-the-smart-signboard) (server protocol, browser node, ESP32 firmware), [pay-per-use fleet billing over UPI](#2-who-pays-fleets-10-paise-at-a-time), [FASTag safe-driving rewards](#3-rewarding-the-careful-driver-fastag-credits), the [offline report queue with resync](#4-when-the-network-dies-the-network-kill-test), and the board monitoring in the control room. **Simulated, and labelled on screen:** the vehicles on the road, the signboard hardware (browser nodes and the Wokwi ESP32 simulator; no board is installed on a real road), and the UPI and FASTag payments (sandboxes: no money moves). Advisory only: road signs and police come first.
 
 ---
 
-## 1. The problem: road infrastructure is passive
+## A morning on the expressway
 
-A speed sign is a piece of painted metal. It shows one number all year. But the safe speed on a rural road changes every kilometre: a tractor with no tail-lights at night, a stopped truck in fog, a market spilling onto the road, a school gate at 7 am. Nobody behind the first crash is told.
+It is 6:40 am in December. A truck driver is doing 70 km/h into fog. Ahead of him, out of sight, a car has stopped on the carriageway. The speed sign he passed says **100**: it is painted metal, and it said 100 yesterday at noon too.
 
-- **70.4%** of India's road deaths are linked to over-speeding; **44,114** died in rear-end crashes, the largest collision type; **17,015** in fog and mist, up 12.6% in a year (MoRTH, *Road Accidents in India 2025*).
-- On **16 December 2025**, on the Yamuna Expressway, cars and then buses drove into a crash they could not see in fog: 13 people died.
-- The fix today is a **VMS gantry at ₹50–100 lakh each**, at a few points only. Most rural roads will never get one.
+That is how most of India's rear-end crashes start. **70.4%** of road deaths are linked to over-speeding; **44,114** people died in rear-end crashes, the largest collision type; **17,015** in fog and mist, up 12.6% in a year (MoRTH, *Road Accidents in India 2025*). On **16 December 2025**, on the Yamuna Expressway, cars and then buses drove into a crash they could not see in fog: 13 people died.
 
-**RoadSetu makes the existing road smart instead:** every 1 km gets a live signal, like railway block signals, built from what is already on the road (phones, toll staff, patrols, roadside posts that send one SMS). The signal reaches drivers by **voice inside the cab**, on **smart signboards** on the pole, to **fleet trackers through a paid API**, and to every phone as a **public alert** once an officer approves.
+The road already "knows" what is going on. The cars ahead braked; a toll booth saw the fog roll in; a dhaba owner can see 50 m and no more. Nobody tells the truck. The answer today is a **VMS gantry at ₹50–100 lakh each**, at a few points only. Most rural roads will never get one.
+
+**RoadSetu makes the road we already have smart.** Every kilometre gets a live signal, like railway block signals, built from what is already on the road: phones, toll staff, patrols, and roadside posts that send one SMS. The signal reaches the truck driver as **one spoken Hindi sentence in his cab**, on a **smart signboard on the pole**, through his **fleet's tracker**, and as a **public alert** once an officer approves.
 
 ![The foggy-morning replay: grey, then the distant warning in Hindi, then red](docs/img/replay.gif)
 
-## 2. The physical device: a smart signboard node
+> **Try it in two minutes:** open the [hosted prototype](https://13-203-229-251.sslip.io) → **Smart Board** (watch three roadside boards step down to a hazard) → **Fleet API** (pay ₹10 by sandbox UPI and get a safe speed) → **Home → Be the driver** (the cab talks to you). Everything simulated is labelled on screen.
 
-The painted board stays on its pole. Next to it goes a small **ESP32 node** with a display, a 4G link and a solar panel. Every few seconds it asks the server what is true **now** at its kilometre and shows the safe speed for cars and trucks: the same number the driver hears in the cab.
+## 1. Putting a brain on the pole: the smart signboard
+
+For this hackathon's theme, *Smartify the Physical World*, I started with the most physical thing on a road: the sign.
+
+The painted board stays. Next to it goes a small **ESP32 node** with a display, a 4G link and a solar panel, roughly ₹10,000–15,000 of parts. Every few seconds it asks the server one question: *what is true at my kilometre right now?* It shows the safe speed for cars and for trucks, the same numbers the driver hears in the cab. As the fog thickens or a vehicle stops ahead, the boards along the road step down, one after another.
 
 ![Three simulated signboard nodes stepping down towards a hazard, with the node's console](docs/img/board.png)
+
+I made three design choices for real roads, not demos:
+
+- **A protocol a cheap chip can read.** The answer is one line of about 50 bytes, not JSON. It works on 2G or NB-IoT.
+- **Fail safe, never stale.** If no fresh answer arrives for 30 seconds, the board blanks its numbers and shows **DRIVE WITH CARE**. A board must never keep showing yesterday's speed.
+- **Every board is watched.** Each poll doubles as a heartbeat that says which frame the board is showing. The control room sees every board as 🟢 online, 🟠 stuck on an old frame, or 🔴 offline. On the site you can **cut a board's power** and watch it turn red in the control room.
 
 | | |
 |---|---|
@@ -44,11 +54,13 @@ The painted board stays on its pole. Next to it goes a small **ESP32 node** with
 
 ![Setu Control: the roadside signboards, online and offline](docs/img/control-boards.png)
 
-## 3. Smart payments: fleets pay 10 paise per live speed
+## 2. Who pays? Fleets, 10 paise at a time
 
-Drivers never pay. **Fleet operators** (transporters, bus and school-van companies) already track every vehicle. Their tracker asks RoadSetu for the safe speed at each vehicle's kilometre and warns its own driver. They pay **per answer, in advance, over UPI**.
+Hardware on poles needs money every month. Drivers should never pay for a safety warning, so I asked who already wants this data: **fleet operators**. Transporters, bus and school-van companies already track every vehicle. Their tracker can ask RoadSetu for the safe speed at each vehicle's kilometre and warn their own driver. They pay **per answer, in advance, over UPI**, the way India already pays for everything.
 
 ![Fleet API: sign up, 402 Payment Required, UPI order and QR, signed callback verified, balance and ledger](docs/img/fleet.png)
+
+The whole flow works end to end on the site:
 
 1. **Sign up** → an API key (`rs_test_…`).
 2. **Ask** `GET /api/fleet/speed?key=…&km=127&kind=truck` → with no balance: **`402 Payment Required`**.
@@ -56,19 +68,21 @@ Drivers never pay. **Fleet operators** (transporters, bus and school-van compani
 4. **Pay**: the sandbox gateway plays the bank's part and sends a **signed callback** (HMAC-SHA256) to the webhook. A forged signature is refused; a repeated callback never credits twice.
 5. **Use**: each answer takes one lookup; the ledger shows every top-up, lookup and refusal.
 
+At 10 paise a lookup, 300 trucks asking once a minute for 10 hours a day pay about **₹54,000 a month**, enough to run roughly 40 km of road.
+
 **Sandbox, disclosed:** the payee is `roadsetu.sandbox@nopay`, which no bank knows, so no real UPI app can pay it. Going live means swapping the sandbox gateway for a licensed one (Razorpay, Cashfree, PhonePe PG) behind the same webhook.
 
-### Safe-driving rewards to FASTag (new)
+## 3. Rewarding the careful driver: FASTag credits
 
-Fleets pay; **careful drivers earn**. At the end of a trip the cab shows the **server's own record** of that phone (the phone cannot claim it): km driven and the share of time at or under the advised speed. A trip of **2 km or more with 85% or more within the advice earns ₹2 per km, up to ₹50**, credited to the vehicle's **FASTag** with a NETC-style transaction id, once per trip.
+Fleets pay; **careful drivers earn**. While you drive, the server keeps its own record of your trip: kilometres, and the share of time you were at or under the advised speed. The phone cannot fake it, because the phone never sends the score. A trip of **2 km or more with 85% or more within the advice earns ₹2 per km, up to ₹50**, credited to the vehicle's **FASTag** with a NETC-style transaction id, once per trip.
 
 ![Cab trip report: 2.5 km, 100% within the advised speed, ₹5 credited to the FASTag of UP12AT4471](docs/img/fastag.png)
 
-*Sandbox: no money moves. A real version would be funded by insurers or the road authority and paid through an issuer bank's FASTag API.* Endpoints: `GET /api/rewards/trip?world&vehicleId`, `POST /api/rewards/claim {world, vehicleId, vrn}`, `GET /api/rewards/wallet?vrn`.
+*Sandbox: no money moves. A real version would be funded by insurers or the road authority and paid through an issuer bank's FASTag API.*
 
-### Works with no network: the network-kill test (new)
+## 4. When the network dies: the network-kill test
 
-Highways lose signal for minutes. The cab is **offline-first**:
+Highways lose signal exactly where you need it: cuttings, river bridges, long rural stretches. So I asked the judge's question myself: **what happens if I pull the network mid-trip?**
 
 1. **The phone knows at once** (airplane mode, no tower): the screen says *Offline mode* and keeps the saved road map, zone limits and voice.
 2. **Reports are saved on the phone, not lost.** "Vehicle stopped", a fog estimate or a camera reading made offline is stored on the device with the **km where it was made** and a checksum, and the driver hears *"Your report is saved on this phone"*. The footer shows **💾 1 report saved on phone, pending**.
@@ -76,11 +90,13 @@ Highways lose signal for minutes. The cab is **offline-first**:
 
 ![Network cut: offline mode, the report saved on the phone, pending](docs/img/offline.png)
 
-**Guards, so a delayed report cannot mislead drivers behind:** the server applies it at its own km only if it is **under 10 minutes old** and **within 5 km** of where the vehicle is now; anything older is dropped and counted as dropped on screen. A damaged entry (checksum mismatch) is never sent.
+**Guards, so a late report cannot mislead the drivers behind:** the server applies it at its own km only if it is **under 10 minutes old** and **within 5 km** of where the vehicle is now; anything older is dropped and shown as dropped. A damaged entry (checksum mismatch) is never sent.
 
-**Trade-off, stated plainly:** signals flow one way (server → road), and every report is an *append* (a new reading), never an edit of shared data. So there are no write conflicts to merge, and a simple queue with ids is enough; heavier sync machinery (CRDTs) would add complexity for no gain here. We chose **availability over freshness**: offline, the cab keeps advising from the saved map and says how old its data is, rather than going silent.
+**The trade-off I chose, stated plainly:** signals flow one way (server → road), and every report is an *append* (a new reading), never an edit of shared data. So there are no write conflicts to merge, and a queue with ids is enough; heavier sync machinery (CRDTs) would add complexity for no gain here. And I chose **availability over freshness**: offline, the cab keeps advising from the saved map and says how old its data is, rather than going silent.
 
-## 4. The rest of the system (previously developed)
+## 5. The engine underneath (built before this hackathon)
+
+The board, the payments, the rewards and the offline queue all sit on a system I had already built: the signal engine, the driver's cab and the control room.
 
 | Screen | What it does |
 |---|---|
@@ -93,7 +109,11 @@ Highways lose signal for minutes. The cab is **offline-first**:
 |---|---|
 | ![Cab at night: slow vehicle ahead in the dark, 700 m](docs/img/cab-tractor.png) | ![Setu Control](docs/img/control.png) |
 
-**How it decides.** A low-trust report needs a second independent sender; every report expires; with no fresh data a block turns **grey, never green**. Speeds come from stopping-sight physics (a car or truck must stop within what can be seen), not from AI. The AI reads weather and people's words, places the hazard and proposes; a person approves anything public.
+| In the cab | In the control room |
+|---|---|
+| ![Cab at night: slow vehicle ahead in the dark, 700 m](docs/img/cab-tractor.png) | ![Setu Control](docs/img/control.png) |
+
+**How it decides, and why you can trust it.** A low-trust report needs a second, independent sender. Every report expires. With no fresh data a block turns **grey, never green**: silence is not safety. The speeds come from stopping-sight physics (a car or truck must be able to stop within what can be seen), not from AI. The AI reads weather and people's words, places the hazard and proposes; a person approves anything public.
 
 ```
  Physical world            Server (Node, TypeScript)              Outputs
@@ -104,7 +124,7 @@ Highways lose signal for minutes. The cab is **offline-first**:
                            officer approves public alerts      └─ CAP 1.2 alert, open feed
 ```
 
-## 5. Run it yourself
+## 6. Run it yourself
 
 You need **Node 20 or later**.
 
@@ -139,7 +159,7 @@ bash infra/aws/deploy.sh
 
 Details: [`infra/aws/DEPLOY.md`](infra/aws/DEPLOY.md). The same server also deploys on Azure: [`infra/azure/DEPLOY.md`](infra/azure/DEPLOY.md). Without a language model every feature still works: the rules write the text.
 
-## 6. API reference (new endpoints)
+## 7. API reference (new endpoints)
 
 | Endpoint | Purpose |
 |---|---|
@@ -154,22 +174,24 @@ Details: [`infra/aws/DEPLOY.md`](infra/aws/DEPLOY.md). The same server also depl
 | `GET /api/rewards/trip?world&vehicleId` | The server's safe-driving record of one trip and its reward |
 | `POST /api/rewards/claim {world, vehicleId, vrn}` | Credits the reward to that vehicle's FASTag, once (sandbox) |
 
-## 7. Feasibility, scale and cost
+## 8. Can this work for real?
 
-- **No new roadside build-out needed** to start: phones, SMS and existing toll staff are the sensors. Boards are added where they matter most.
-- **One board node:** ESP32 module ≈ ₹400, 4G modem ≈ ₹1,200, LED matrix and driver ≈ ₹4,000–8,000, solar panel and battery ≈ ₹3,000. Roughly **₹10,000–15,000 per board**, against **₹50–100 lakh for a VMS gantry**. Rough market prices, not a tender.
-- **Server:** one Azure VM runs a whole district's roads; about ₹120 per km per month with the AI included (measured; see [EVIDENCE.md](docs/EVIDENCE.md)).
-- **Revenue that pays for it:** at 10 paise a lookup, 300 fleet trucks asking once a minute for 10 hours a day pay about ₹54,000 a month, enough for roughly 40 km of road.
-- **Scales** to any road with an OpenStreetMap line; one rule everywhere, so the cab, the board and the fleet API never disagree.
+- **No big build-out to start.** Phones, SMS and existing toll staff are the sensors; boards go where they matter most.
+- **One board node:** ESP32 module ≈ ₹400, 4G modem ≈ ₹1,200, LED matrix and driver ≈ ₹4,000–8,000, solar panel and battery ≈ ₹3,000. About **₹10,000–15,000 per board**, against **₹50–100 lakh for a VMS gantry**. Rough market prices, not a tender.
+- **Server:** one small cloud server runs a whole district's roads; about ₹120 per km per month with the AI included (measured; see [EVIDENCE.md](docs/EVIDENCE.md)). The hosted prototype runs on one AWS server in Mumbai.
+- **It pays for itself:** fleet lookups at 10 paise cover the servers and boards (section 2).
+- **It scales** to any road with an OpenStreetMap line, with one rule everywhere, so the cab, the board and the fleet API never disagree.
 
-**Real-world evidence.** Published trials of the same idea with gantries: on the Dutch A16, fog speed advice cut speeds by 8–10 km/h; on I-77 in Virginia, low-visibility crashes fell to under half. RoadSetu's own impact figures (−63% severe rear-end impacts with 1 vehicle in 4 on the app) are **from simulation**; a field pilot comes next. See [docs/EVIDENCE.md](docs/EVIDENCE.md).
+**Evidence that the idea works.** Published trials of fog speed advice with gantries: on the Dutch A16, speeds fell by 8–10 km/h; on I-77 in Virginia, low-visibility crashes fell to under half. RoadSetu's own impact figure (−63% severe rear-end impacts with 1 vehicle in 4 on the app) is **from simulation**; a field pilot comes next. See [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
-## 8. Limits, honestly
+## 9. What is not done yet, honestly
 
-- No board is installed on a road yet; the ESP32 firmware is written for the Wokwi simulator and standard parts, and has not been flashed on a physical board.
-- The UPI and FASTag flows are sandboxes; a licensed payment gateway and a FASTag issuer bank are needed for real money.
-- The fleet balances, FASTag wallets and board list live in memory and reset when the server restarts.
-- Vehicles on the road are simulated; with few real users, the signal relies on toll staff, patrols and roadside posts.
+- No board is installed on a road yet. The ESP32 firmware is written for the Wokwi simulator and standard parts, and has not been flashed on a physical board.
+- The UPI and FASTag flows are sandboxes; real money needs a licensed payment gateway and a FASTag issuer bank.
+- Fleet balances, FASTag wallets and the board list live in memory and reset when the server restarts.
+- Vehicles on the road are simulated; with few real users, the signal leans on toll staff, patrols and roadside posts.
+
+**Next:** flash two real boards, put them at a known fog stretch with one toll plaza, and run a winter pilot with one school-van fleet paying through a live gateway.
 
 ## Credits and licence
 
